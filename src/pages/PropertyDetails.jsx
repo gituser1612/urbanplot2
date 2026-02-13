@@ -177,13 +177,13 @@ const PropertyDetails = () => {
                         {/* Image Navigation Arrows (Desktop) */}
                         <button
                             onClick={() => setActiveImage(prev => (prev === 0 ? images.length - 1 : prev - 1))}
-                            className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/0 hover:bg-white/20 text-white opacity-0 group-hover:opacity-100 transition-all duration-300"
+                            className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/0 hover:bg-white/20 text-black opacity-0 group-hover:opacity-100 transition-all duration-300 border border-white/70"
                         >
                             <ChevronLeft size={32} strokeWidth={1} />
                         </button>
                         <button
                             onClick={() => setActiveImage(prev => (prev === images.length - 1 ? 0 : prev + 1))}
-                            className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/0 hover:bg-white/20 text-white opacity-0 group-hover:opacity-100 transition-all duration-300"
+                            className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/0 hover:bg-white/20 text-black opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-all duration-300 border border-white/70"
                         >
                             <ChevronRight size={32} strokeWidth={1} />
                         </button>

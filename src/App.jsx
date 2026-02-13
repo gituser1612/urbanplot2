@@ -10,7 +10,7 @@ import ScrollToTop from './components/ScrollToTop';
 
 import { WishlistProvider } from './contexts/WishlistContext';
 import { AuthProvider } from './contexts/AuthContext';
-import { ToastProvider } from './contexts/ToastContext';
+import { ToastProvider } from './contexts/ToastContext.jsx';
 import { PropertyProvider } from './contexts/PropertyContext';
 import Wishlist from './pages/Wishlist';
 import PropertyDetails from './pages/PropertyDetails';
@@ -32,8 +32,8 @@ import { HelmetProvider } from 'react-helmet-async';
 export default function App() {
   return (
     <HelmetProvider>
-      <ToastProvider>
-        <AuthProvider>
+      <AuthProvider>
+        <ToastProvider>
           <PropertyProvider>
             <WishlistProvider>
               <Router>
@@ -73,8 +73,8 @@ export default function App() {
               </Router>
             </WishlistProvider>
           </PropertyProvider>
-        </AuthProvider>
-      </ToastProvider>
+        </ToastProvider>
+      </AuthProvider>
     </HelmetProvider>
   );
 }

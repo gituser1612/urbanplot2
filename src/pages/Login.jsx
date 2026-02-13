@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Lock, ArrowRight, Check, AlertCircle, Eye, EyeOff, User, Phone } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
-import { useToast } from '../contexts/ToastContext';
+import { useToast } from '../contexts/ToastContext.jsx';
 
 export default function Login() {
     const { login, signup } = useAuth();
@@ -52,7 +52,7 @@ export default function Login() {
                     throw new Error('Invalid credentials');
                 }
                 await login(data);
-                showToast('Welcome back! You have successfully logged in.', 'success');
+                showToast('Successfully logged in.', 'success');
             }
             navigate('/');
         } catch (error) {

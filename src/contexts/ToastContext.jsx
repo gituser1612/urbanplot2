@@ -5,10 +5,10 @@ import Toast from '../components/Toast';
 const ToastContext = createContext();
 
 export const ToastProvider = ({ children }) => {
-    const [toast, setToast] = useState(null); // { message, type }
+    const [toast, setToast] = useState(null); // { message, type, title }
 
-    const showToast = useCallback((message, type = 'success') => {
-        setToast({ message, type });
+    const showToast = useCallback((message, type = 'success', title) => {
+        setToast({ message, type, title });
     }, []);
 
     const hideToast = useCallback(() => {
@@ -24,6 +24,7 @@ export const ToastProvider = ({ children }) => {
                         key="toast"
                         message={toast.message}
                         type={toast.type}
+                        title={toast.title}
                         onClose={hideToast}
                     />
                 )}

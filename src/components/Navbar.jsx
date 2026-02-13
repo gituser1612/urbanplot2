@@ -7,6 +7,7 @@ import { useWishlist } from '../contexts/WishlistContext';
 import { useAuth } from '../contexts/AuthContext';
 import UserMenu from './UserMenu';
 
+import { useToast } from '../contexts/ToastContext';
 import ContactModal from './ContactModal';
 
 export default function Navbar({ onLoginClick, variant = 'transparent' }) {
@@ -17,6 +18,7 @@ export default function Navbar({ onLoginClick, variant = 'transparent' }) {
     const { scrollY } = useScroll();
     const { wishlist } = useWishlist();
     const { user, logout } = useAuth();
+    const { showToast } = useToast();
 
     useMotionValueEvent(scrollY, "change", (latest) => {
         setIsScrolled(latest > 50);
@@ -55,6 +57,19 @@ export default function Navbar({ onLoginClick, variant = 'transparent' }) {
         { name: 'Featured', href: '#' },
         { name: 'Contact', href: '#' },
     ];
+
+    const mobileUserLinks = user?.role === 'admin'
+        ? [
+            { name: 'Admin Panel', href: '/admin' },
+            { name: 'Settings', href: '/settings' },
+            { name: 'Contact', action: () => { setIsContactModalOpen(true); setIsMobileMenuOpen(false); } }
+        ]
+        : [
+            { name: 'My Account', href: '/profile' },
+            { name: 'Favorites', href: '/wishlist' },
+            { name: 'Contact', action: () => { setIsContactModalOpen(true); setIsMobileMenuOpen(false); } },
+            { name: 'Settings', href: '/settings' }
+        ];
 
     return (
         <>
@@ -170,7 +185,7 @@ export default function Navbar({ onLoginClick, variant = 'transparent' }) {
             </motion.nav >
 
             {/* MOBILE MENU DRAWER */}
-            < AnimatePresence >
+            <AnimatePresence>
                 {isMobileMenuOpen && (
                     <>
                         {/* Backdrop */}
@@ -206,50 +221,109 @@ export default function Navbar({ onLoginClick, variant = 'transparent' }) {
                             {/* Scrollable Content */}
                             <div className="flex-1 overflow-y-auto py-8 px-8 flex flex-col justify-center">
                                 <nav className="flex flex-col gap-6">
-                                    {mobileLinks.map((link, i) => (
-                                        <motion.a
-                                            key={link.name}
-                                            href={link.href}
-                                            className="font-serif text-3xl md:text-4xl text-[#F5F5F0] hover:text-[#d4a574] transition-colors flex items-center gap-4 group"
-                                            initial={{ x: 20, opacity: 0 }}
-                                            animate={{ x: 0, opacity: 1 }}
-                                            transition={{ delay: 0.1 + (i * 0.05) }}
-                                        >
-                                            <span className="w-0 group-hover:w-8 h-[1px] bg-[#d4a574] transition-all duration-300" />
-                                            {link.name}
-                                        </motion.a>
+                                    {navLinks.map((link, i) => (
+                                        link.action ? (
+                                            <motion.button
+                                                key={link.name}
+                                                onClick={() => {
+                                                    link.action();
+                                                    setIsMobileMenuOpen(false);
+                                                }}
+                                                className="font-['Montserrat'] font-light text-3xl md:text-4xl text-[#F5F5F0] hover:text-[#d4a574] transition-colors flex items-center gap-4 group text-left"
+                                                initial={{ x: 20, opacity: 0 }}
+                                                animate={{ x: 0, opacity: 1 }}
+                                                transition={{ delay: 0.1 + (i * 0.05) }}
+                                            >
+                                                <span className="w-0 group-hover:w-8 h-[1px] bg-[#d4a574] transition-all duration-300" />
+                                                {link.name}
+                                            </motion.button>
+                                        ) : (
+                                            <motion.div
+                                                key={link.name}
+                                                initial={{ x: 20, opacity: 0 }}
+                                                animate={{ x: 0, opacity: 1 }}
+                                                transition={{ delay: 0.1 + (i * 0.05) }}
+                                            >
+                                                <Link
+                                                    to={link.href}
+                                                    onClick={() => setIsMobileMenuOpen(false)}
+                                                    className="font-['Montserrat'] font-light text-3xl md:text-4xl text-[#F5F5F0] hover:text-[#d4a574] transition-colors flex items-center gap-4 group"
+                                                >
+                                                    <span className="w-0 group-hover:w-8 h-[1px] bg-[#d4a574] transition-all duration-300" />
+                                                    {link.name}
+                                                </Link>
+                                            </motion.div>
+                                        )
                                     ))}
                                 </nav>
 
-                                <div className="w-full h-[1px] bg-[#F5F5F0]/10 my-10" />
+                                {user && (
+                                    <>
+                                        <div className="w-full h-[1px] bg-[#F5F5F0]/10 my-10" />
 
-                                <div className="grid grid-cols-2 gap-y-6 gap-x-4">
-                                    {['My Account', 'Favorites', 'Contact', 'Settings'].map((item, i) => (
-                                        <motion.a
-                                            key={item}
-                                            href="#"
-                                            className="font-sans text-xs uppercase tracking-[0.2em] text-[#F5F5F0]/50 hover:text-[#d4a574] transition-colors flex items-center gap-2"
-                                            initial={{ opacity: 0 }}
-                                            animate={{ opacity: 1 }}
-                                            transition={{ delay: 0.4 + (i * 0.05) }}
-                                        >
-                                            <div className="w-1 h-1 rounded-full bg-[#d4a574]" />
-                                            {item}
-                                        </motion.a>
-                                    ))}
-                                </div>
+                                        <div className="grid grid-cols-2 gap-y-6 gap-x-4">
+                                            {mobileUserLinks.map((item, i) => (
+                                                item.action ? (
+                                                    <motion.button
+                                                        key={item.name}
+                                                        onClick={item.action}
+                                                        className="font-['Montserrat'] text-xs uppercase tracking-[0.2em] text-[#F5F5F0]/50 hover:text-[#d4a574] transition-colors flex items-center gap-2 text-left"
+                                                        initial={{ opacity: 0 }}
+                                                        animate={{ opacity: 1 }}
+                                                        transition={{ delay: 0.4 + (i * 0.05) }}
+                                                    >
+                                                        <div className="w-1 h-1 rounded-full bg-[#d4a574]" />
+                                                        {item.name}
+                                                    </motion.button>
+                                                ) : (
+                                                    <motion.div
+                                                        key={item.name}
+                                                        initial={{ opacity: 0 }}
+                                                        animate={{ opacity: 1 }}
+                                                        transition={{ delay: 0.4 + (i * 0.05) }}
+                                                    >
+                                                        <Link
+                                                            to={item.href}
+                                                            onClick={() => setIsMobileMenuOpen(false)}
+                                                            className="font-['Montserrat'] text-xs uppercase tracking-[0.2em] text-[#F5F5F0]/50 hover:text-[#d4a574] transition-colors flex items-center gap-2"
+                                                        >
+                                                            <div className="w-1 h-1 rounded-full bg-[#d4a574]" />
+                                                            {item.name}
+                                                        </Link>
+                                                    </motion.div>
+                                                )
+                                            ))}
+                                        </div>
+                                    </>
+                                )}
                             </div>
 
                             {/* Drawer Footer */}
                             <div className="p-8 border-t border-[#F5F5F0]/5">
-                                <button className="w-full py-4 border border-[#d4a574]/30 text-[#d4a574] font-sans text-xs uppercase tracking-[0.2em] hover:bg-[#d4a574] hover:text-[#0D0D0D] transition-all duration-300">
-                                    List Your Property
-                                </button>
+                                {user ? (
+                                    <button
+                                        onClick={() => {
+                                            logout();
+                                            showToast('Logged out successfully', 'premium', 'Goodbye');
+                                            setIsMobileMenuOpen(false);
+                                        }}
+                                        className="w-full py-4 border border-[#d4a574]/30 text-[#d4a574] font-['Montserrat'] text-xs uppercase tracking-[0.2em] hover:bg-[#d4a574] hover:text-[#0D0D0D] transition-all duration-300"
+                                    >
+                                        Log Out
+                                    </button>
+                                ) : (
+                                    <Link
+                                        to="/login"
+                                        onClick={() => setIsMobileMenuOpen(false)}
+                                        className="flex items-center justify-center w-full py-4 border border-[#d4a574]/30 text-[#d4a574] font-['Montserrat'] text-xs uppercase tracking-[0.2em] hover:bg-[#d4a574] hover:text-[#0D0D0D] transition-all duration-300"
+                                    >
+                                        Get Started
+                                    </Link>
+                                )}
                             </div>
                         </motion.div>
                     </>
-                )
-                }
+                )}
             </AnimatePresence>
 
             <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
