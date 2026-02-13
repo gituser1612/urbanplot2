@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin - User Inquiries | UrbanPlot</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#D4AF37", // Gold/Sand color from screenshots
+                        "primary-dark": "#B39225",
+                        "background-light": "#F9F9F9",
+                        "background-dark": "#121212",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1E1E1E",
+                        "text-light": "#333333",
+                        "text-dark": "#E0E0E0",
+                        "border-light": "#E5E7EB",
+                        "border-dark": "#333333",
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        body: ['"Lato"', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        DEFAULT: "4px",
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-body antialiased transition-colors duration-200">
+<nav class="fixed top-0 w-full z-50 bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark px-6 py-4 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-4">
+<button class="lg:hidden text-text-light dark:text-text-dark hover:text-primary transition">
+<span class="material-icons-outlined">menu</span>
+</button>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary rotate-45 flex items-center justify-center rounded-sm">
+<span class="text-white -rotate-45 font-display font-bold text-lg">U</span>
+</div>
+<span class="font-display font-bold text-xl tracking-wide hidden sm:block">URBANPLOT</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-gray-100 dark:bg-gray-800 rounded px-3 py-2 w-64">
+<span class="material-icons-outlined text-gray-400 text-sm">search</span>
+<input class="bg-transparent border-none text-sm w-full focus:ring-0 text-text-light dark:text-text-dark placeholder-gray-400" placeholder="Search inquiries..." type="text"/>
+</div>
+<button class="relative text-text-light dark:text-text-dark hover:text-primary transition">
+<span class="material-icons-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 border-l border-border-light dark:border-border-dark pl-6">
+<img alt="Admin Avatar" class="w-9 h-9 rounded-full object-cover border border-border-light dark:border-border-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUoGSpiFmsrD5exm0Y05o8_2JZ1k6MPPPB0cTxbGjU3F_NHDHEdElkGQSPTFuXpyyqLe1Ctjx9zUiHIUL0MladHC3EcDdKVgXMb0EvW0UhlwbMnZqDDpQLUsAIEwQfIX0mAJ_honTy2ohweROxUkDuD3BHcI5jrYM0r-LTo9AZWBs_ejPUrw5QiLYlBkvDgXLYTnL67oBEKGKrxXkiSxTHXEsN_ftah7IQtDUpvTs8kU-xQoLm3RN_zh9dFUCbsYfz1yT06CUW_Ss"/>
+<div class="hidden md:block">
+<p class="text-xs font-bold leading-tight">James Sterling</p>
+<p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wider">Super Admin</p>
+</div>
+</div>
+</div>
+</nav>
+<div class="flex pt-20 h-screen overflow-hidden">
+<aside class="hidden lg:flex flex-col w-64 bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark h-full pb-4">
+<div class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+<p class="px-4 text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Main</p>
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-primary dark:hover:text-primary rounded transition-colors" href="#">
+<span class="material-icons-outlined text-lg">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-primary dark:hover:text-primary rounded transition-colors" href="#">
+<span class="material-icons-outlined text-lg">apartment</span>
+                    Properties
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-medium bg-primary/10 text-primary rounded transition-colors border-l-4 border-primary" href="#">
+<span class="material-icons-outlined text-lg">mark_email_unread</span>
+                    Inquiries
+                    <span class="ml-auto bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full">12</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-primary dark:hover:text-primary rounded transition-colors" href="#">
+<span class="material-icons-outlined text-lg">people</span>
+                    Users
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-primary dark:hover:text-primary rounded transition-colors" href="#">
+<span class="material-icons-outlined text-lg">insights</span>
+                    Analytics
+                </a>
+<p class="px-4 text-xs font-bold text-gray-400 uppercase tracking-widest mt-8 mb-4">System</p>
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-primary dark:hover:text-primary rounded transition-colors" href="#">
+<span class="material-icons-outlined text-lg">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 hover:text-primary dark:hover:text-primary rounded transition-colors" href="#">
+<span class="material-icons-outlined text-lg">logout</span>
+                    Logout
+                </a>
+</div>
+<div class="px-6 py-4 border-t border-border-light dark:border-border-dark">
+<div class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
+<span>Dark Mode</span>
+<button class="w-8 h-4 bg-gray-300 dark:bg-gray-600 rounded-full relative transition">
+<span class="absolute w-4 h-4 bg-white rounded-full shadow top-0 left-0 dark:left-4 transition-all duration-300"></span>
+</button>
+</div>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto bg-gray-50 dark:bg-[#0a0a0a] p-6 lg:p-10">
+<header class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div>
+<h1 class="font-display text-3xl md:text-4xl text-text-light dark:text-text-dark font-bold mb-2">Property Inquiries</h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm">Manage and respond to interest from potential buyers.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark text-text-light dark:text-text-dark text-sm rounded shadow-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+<span class="material-icons-outlined text-sm">filter_list</span> Filter
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark text-text-light dark:text-text-dark text-sm rounded shadow-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+<span class="material-icons-outlined text-sm">file_download</span> Export
+                    </button>
+</div>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded shadow-sm border border-border-light dark:border-border-dark">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-bold">New Inquiries</p>
+<h3 class="font-display text-3xl mt-2 font-bold text-text-light dark:text-text-dark">24</h3>
+</div>
+<div class="p-2 bg-blue-50 dark:bg-blue-900/20 rounded text-blue-600 dark:text-blue-400">
+<span class="material-icons-outlined">notifications_active</span>
+</div>
+</div>
+<div class="mt-4 text-xs text-green-600 flex items-center gap-1">
+<span class="material-icons-outlined text-sm">trending_up</span>
+<span>+12% from last week</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded shadow-sm border border-border-light dark:border-border-dark">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-bold">Pending Response</p>
+<h3 class="font-display text-3xl mt-2 font-bold text-text-light dark:text-text-dark">8</h3>
+</div>
+<div class="p-2 bg-yellow-50 dark:bg-yellow-900/20 rounded text-yellow-600 dark:text-yellow-400">
+<span class="material-icons-outlined">schedule</span>
+</div>
+</div>
+<div class="mt-4 text-xs text-gray-500 dark:text-gray-400">
+<span>Avg response time: 2h 15m</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded shadow-sm border border-border-light dark:border-border-dark">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wider font-bold">Closed Deals</p>
+<h3 class="font-display text-3xl mt-2 font-bold text-text-light dark:text-text-dark">142</h3>
+</div>
+<div class="p-2 bg-green-50 dark:bg-green-900/20 rounded text-green-600 dark:text-green-400">
+<span class="material-icons-outlined">verified</span>
+</div>
+</div>
+<div class="mt-4 text-xs text-green-600 flex items-center gap-1">
+<span class="material-icons-outlined text-sm">trending_up</span>
+<span>+5% from last month</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded shadow-sm border border-border-light dark:border-border-dark overflow-hidden">
+<div class="p-4 border-b border-border-light dark:border-border-dark flex flex-wrap gap-4 justify-between items-center bg-gray-50/50 dark:bg-gray-800/30">
+<div class="flex gap-2">
+<span class="text-sm font-bold text-text-light dark:text-text-dark self-center mr-2">Status:</span>
+<button class="px-3 py-1 text-xs font-medium rounded-full bg-primary text-white shadow-sm">All</button>
+<button class="px-3 py-1 text-xs font-medium rounded-full bg-transparent text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition">Unread</button>
+<button class="px-3 py-1 text-xs font-medium rounded-full bg-transparent text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition">Archived</button>
+</div>
+<div class="text-xs text-gray-500 dark:text-gray-400">
+                        Showing 1-10 of 244 inquiries
+                    </div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50 dark:bg-[#1a1a1a] border-b border-border-light dark:border-border-dark text-xs uppercase text-gray-500 dark:text-gray-400 tracking-wider">
+<th class="p-4 font-bold w-12 text-center">
+<input class="rounded border-gray-300 dark:border-gray-600 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</th>
+<th class="p-4 font-bold">Client Details</th>
+<th class="p-4 font-bold">Property Interest</th>
+<th class="p-4 font-bold">Message Snippet</th>
+<th class="p-4 font-bold">Status</th>
+<th class="p-4 font-bold">Date</th>
+<th class="p-4 font-bold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark text-sm">
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition cursor-pointer group">
+<td class="p-4 text-center">
+<input class="rounded border-gray-300 dark:border-gray-600 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white font-bold text-xs">
+                                            IW
+                                        </div>
+<div>
+<p class="font-bold text-text-light dark:text-text-dark group-hover:text-primary transition">Isabella Wright</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">isabella.w@example.com</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">+1 (555) 012-3456</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<a class="flex items-center gap-3 group/prop" href="#">
+<img alt="Villa Exterior" class="w-12 h-12 object-cover rounded border border-gray-200 dark:border-gray-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTe_piL66GDwPG4ybi8wo2A-p_8-UHkVNboCIj1qXR8KkHsIx8dVb29F83wdllxzAbSOdsKkojS3vWGEj1reT1e6KyScKXY0raXf1GzjvaxXl3dPYLx9JoxOR3a5PUgoCsDy0wCKKh3sZcaZUAeZYjfX5Gj8MRxajcasvOFuq2hJ0IBrmp6viq-7UQ3NRnSvKiJSPG6jZlIr3curUkbOkdSEJpse5L5k0Q-XNK6n8BCNncDIh_H_-NGiXKYEy-gSOMx-mi1xeHxZM"/>
+<div>
+<p class="font-display font-bold text-text-light dark:text-text-dark group-hover/prop:underline">Goel Ganga</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">Boriwali, USA</p>
+<p class="text-xs font-semibold text-primary">$250,000</p>
+</div>
+</a>
+</td>
+<td class="p-4 max-w-xs">
+<p class="text-gray-600 dark:text-gray-300 truncate">I am extremely interested in scheduling a private viewing for this upcoming weekend. Is the pool heated?</p>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                                        New
+                                    </span>
+</td>
+<td class="p-4 text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                                    2 mins ago
+                                </td>
+<td class="p-4 text-right">
+<button class="text-gray-400 hover:text-primary dark:hover:text-primary transition">
+<span class="material-icons-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition cursor-pointer group bg-gray-50/30 dark:bg-gray-800/10">
+<td class="p-4 text-center">
+<input class="rounded border-gray-300 dark:border-gray-600 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<img alt="User Avatar" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu_nCC2_Sda_pAhLKhUO1Nu0N-odqXAdEbLEQ42ra0627yvPQsqlUCfyumR4K6AkOMkVM1SM32ypM4AiYiDq09rHqemSjEM_1duQl1R4psVeWbid03uN9JnIKmSPKmqURygGIpzVCxxvkxqmmVM9wNjGFIUWdxDd0PHLyM-NrKpNg5fNxkyzitzqbWK2nI6LprWPy7NWMPIkBIHFAvxYOwX6C9cYrYnTNcKy_RBrWvI4A9X4kTxwacFRJG-IkTqcJGxe3DjmdY6yQ"/>
+<div>
+<p class="font-bold text-text-light dark:text-text-dark group-hover:text-primary transition">Eleanor P.</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">eleanor.architecture@nyc.com</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<a class="flex items-center gap-3 group/prop" href="#">
+<img alt="Apartment" class="w-12 h-12 object-cover rounded border border-gray-200 dark:border-gray-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDARmtwO2b8QRQkpXkrRALJmVl_0xGWsHNdKweCr9RgD6PFnD2CU6vZj1U6naqRdwzuX1s57GRXygC002zWSE6o-iHyRs2SZ9T5ucxFUizh3gINATVJ981UJVXBPkqhgQ_kQOL-EagAuDQNkE4sQaZvH6KGP6CXi4CZGYnGvmU3frQDZ0YN0OFuSqPPMXuNZO8saLtgaJrbzzqczE6ts5qlVgPKTeDjKIA25_XdFhcAg6Ve9UZFYanB0ma-lERkakHcyzPI8ji1SME"/>
+<div>
+<p class="font-display font-bold text-text-light dark:text-text-dark group-hover/prop:underline">Modern Apartment 4</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">West Hollywood, CA</p>
+<p class="text-xs font-semibold text-primary">$925,000</p>
+</div>
+</a>
+</td>
+<td class="p-4 max-w-xs">
+<p class="text-gray-600 dark:text-gray-300 truncate">Thank you for the floor plans. Can we discuss the financing options available?</p>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-200">
+                                        In Progress
+                                    </span>
+</td>
+<td class="p-4 text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                                    1 hour ago
+                                </td>
+<td class="p-4 text-right">
+<button class="text-gray-400 hover:text-primary dark:hover:text-primary transition">
+<span class="material-icons-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition cursor-pointer group">
+<td class="p-4 text-center">
+<input class="rounded border-gray-300 dark:border-gray-600 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 font-bold text-xs">
+                                            MJ
+                                        </div>
+<div>
+<p class="font-bold text-text-light dark:text-text-dark group-hover:text-primary transition">Marcus Johnson</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">mj.invest@domain.com</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<a class="flex items-center gap-3 group/prop" href="#">
+<img alt="Mansion" class="w-12 h-12 object-cover rounded border border-gray-200 dark:border-gray-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB45W0auFsElnhGGruVOAPurxF8MNCA_66ydKgd0xpaeqpQAw5aS-Av3huU5I9grbnb1fxBpPJOS_Pp4ScX-ObP0d9jGeDQGJ5X2KOlvYtIus9g58-qs_7P6xCruPUggqG3_EY9kbRCaLU5jVRe95n3OedrQg1jgEwTVuruKvYnPGHGqJhtDIn8LaHQyqk-h-sBR8qDwe9mkJlDFdvjdk1VKtioFKcXarWXTAs3W8nE76tZgwSIzaK3FzJq92-dTSBT_dFSRpec7fg"/>
+<div>
+<p class="font-display font-bold text-text-light dark:text-text-dark group-hover/prop:underline">Luxury Villa 7</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">Beverly Hills, CA</p>
+<p class="text-xs font-semibold text-primary">$1,500,000</p>
+</div>
+</a>
+</td>
+<td class="p-4 max-w-xs">
+<p class="text-gray-600 dark:text-gray-300 truncate">Meeting confirmed for Tuesday at 10 AM. See you then.</p>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-200">
+                                        Meeting Set
+                                    </span>
+</td>
+<td class="p-4 text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                                    Yesterday
+                                </td>
+<td class="p-4 text-right">
+<button class="text-gray-400 hover:text-primary dark:hover:text-primary transition">
+<span class="material-icons-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition cursor-pointer group">
+<td class="p-4 text-center">
+<input class="rounded border-gray-300 dark:border-gray-600 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-white font-bold text-xs">
+                                            SL
+                                        </div>
+<div>
+<p class="font-bold text-text-light dark:text-text-dark group-hover:text-primary transition">Sarah Lee</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">sarah.lee.design@web.com</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<a class="flex items-center gap-3 group/prop" href="#">
+<img alt="House" class="w-12 h-12 object-cover rounded border border-gray-200 dark:border-gray-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHuvz-5BQnoKEYwte4wClBFgVYPzKJ3ACFH28S1OrUTJdEzaZOdRHwc-whvvUZRZRl3kB84Y3Ocf38M04Yp0sCydEYdktgc14U6d4cPxYm3-6IvyEoEg5QxCKqnobMWuWYgfbqINQUPrJhenBi8L1PKg5kzQS8jaYp6PIE8v9DkkEbYNw31EuuOZKbXVs3e0kl07A67eLtXsKYV_jHoWCuvE3g-yrZlGIrbBzjfD4DKNeNsYH1lSVRgmMySEXmkLNIdAQrv84Wi8o"/>
+<div>
+<p class="font-display font-bold text-text-light dark:text-text-dark group-hover/prop:underline">Waterfront Villa</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">Miami, FL</p>
+<p class="text-xs font-semibold text-primary">$3,200,000</p>
+</div>
+</a>
+</td>
+<td class="p-4 max-w-xs">
+<p class="text-gray-600 dark:text-gray-300 truncate">Just wondering about the HOA fees for this specific community.</p>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                                        New
+                                    </span>
+</td>
+<td class="p-4 text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                                    2 days ago
+                                </td>
+<td class="p-4 text-right">
+<button class="text-gray-400 hover:text-primary dark:hover:text-primary transition">
+<span class="material-icons-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition cursor-pointer group opacity-60 hover:opacity-100">
+<td class="p-4 text-center">
+<input class="rounded border-gray-300 dark:border-gray-600 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 font-bold text-xs">
+                                            DK
+                                        </div>
+<div>
+<p class="font-bold text-text-light dark:text-text-dark group-hover:text-primary transition">David Kim</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">d.kim88@tech.io</p>
+</div>
+</div>
+</td>
+<td class="p-4">
+<a class="flex items-center gap-3 group/prop" href="#">
+<img alt="Penthouse" class="w-12 h-12 object-cover rounded border border-gray-200 dark:border-gray-700 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtswZYUR4vC7bv4izJJZfqZpIACosQ6D45-Y5KJ_tL0Jd9p_yU819LTP-ZlH1NZ_wskV13MV0-luxwhpHF4JFwZU6bdv7MvVrl76QyrWfqp8ZzeebDPaoMgpp8Vb7FFWxGYGX78TRj0njdvh-UEm_0mISgRBu48Ojr_CF1mf9bjPAJDCIwoxDNOKQfB7gRoFrJPfKFCHAq1pYJ0lnq_9xpn9Z_f0Y5GiclyilsoGmYobbVEtaivtoRs-1LEZ7Wdo3IHIlbK2dSMfY"/>
+<div>
+<p class="font-display font-bold text-text-light dark:text-text-dark group-hover/prop:underline">Skyline Penthouse</p>
+<p class="text-xs text-gray-500 dark:text-gray-400">New York, NY</p>
+<p class="text-xs font-semibold text-gray-400 line-through">$4,500,000</p>
+</div>
+</a>
+</td>
+<td class="p-4 max-w-xs">
+<p class="text-gray-600 dark:text-gray-300 truncate">Marking this as resolved. Client purchased unit 4B.</p>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300">
+                                        Closed
+                                    </span>
+</td>
+<td class="p-4 text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                                    1 week ago
+                                </td>
+<td class="p-4 text-right">
+<button class="text-gray-400 hover:text-primary dark:hover:text-primary transition">
+<span class="material-icons-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-border-light dark:border-border-dark flex items-center justify-between bg-white dark:bg-[#1e1e1e]">
+<button class="px-4 py-2 border border-border-light dark:border-border-dark rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-50 transition">Previous</button>
+<div class="flex items-center gap-2 text-sm">
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white font-bold shadow-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition">3</button>
+<span class="text-gray-400">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition">12</button>
+</div>
+<button class="px-4 py-2 border border-border-light dark:border-border-dark rounded text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition">Next</button>
+</div>
+</div>
+<footer class="mt-10 pt-6 border-t border-border-light dark:border-border-dark flex justify-between text-xs text-gray-500 dark:text-gray-500">
+<p>© 2024 UrbanPlot Estates. All rights reserved.</p>
+<div class="flex gap-4">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+</div>
+</footer>
+</main>
+</div>
+
+</body></html>

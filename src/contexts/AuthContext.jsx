@@ -1,56 +1,55 @@
-import { createContext, useContext, useEffect, useState } from 'react';
-import { supabase } from '../lib/supabaseClient';
+import { createContext, useContext, useState, useEffect } from 'react';
 
 const AuthContext = createContext();
 
-export function AuthProvider({ children }) {
+export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        // Check active sessions and sets the user
-        const getSession = async () => {
-            const { data: { session } } = await supabase.auth.getSession();
-            setUser(session?.user ?? null);
-            setLoading(false);
-        };
-        getSession();
-
-        // Listen for changes on auth state (logged in, signed out, etc.)
-        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-            setUser(session?.user ?? null);
-            setLoading(false);
-        });
-
-        return () => subscription.unsubscribe();
+        // Check local storage for persisted auth
+        const savedUser = localStorage.getItem('urbanplot_user');
+        if (savedUser) {
+            setUser(JSON.parse(savedUser));
+        }
+        setLoading(false);
     }, []);
 
-    const signUp = (email, password, metadata) => {
-        return supabase.auth.signUp({ email, password, options: { data: metadata } });
+    const login = (userData) => {
+        // Mock login
+        const fakeUser = {
+            id: '1',
+            name: userData.name || userData.email.split('@')[0],
+            email: userData.email,
+            avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop',
+            role: userData.email === 'admin@urbanplot.com' ? 'admin' : 'user'
+        };
+        setUser(fakeUser);
+        localStorage.setItem('urbanplot_user', JSON.stringify(fakeUser));
+        return fakeUser;
     };
 
-    const signIn = (email, password) => {
-        return supabase.auth.signInWithPassword({ email, password });
+    const signup = (userData) => {
+        // Mock signup - same as login for now, but separates intent
+        return login(userData);
     };
 
-    const signOut = () => {
-        return supabase.auth.signOut();
-    };
-
-    const value = {
-        signUp,
-        signIn,
-        signOut,
-        user,
+    const logout = () => {
+        setUser(null);
+        localStorage.removeItem('urbanplot_user');
     };
 
     return (
-        <AuthContext.Provider value={value}>
-            {!loading ? children : <div className="flex items-center justify-center h-screen">Loading...</div>}
+        <AuthContext.Provider value={{ user, login, signup, logout, isAuthenticated: !!user, loading }}>
+            {children}
         </AuthContext.Provider>
     );
-}
+};
 
-export function useAuth() {
-    return useContext(AuthContext);
-}
+export const useAuth = () => {
+    const context = useContext(AuthContext);
+    if (!context) {
+        throw new Error('useAuth must be used within an AuthProvider');
+    }
+    return context;
+};

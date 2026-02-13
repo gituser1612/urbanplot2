@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
@@ -24,9 +24,13 @@ const PropertyDetails = () => {
     const { toggleWishlist, isInWishlist } = useWishlist();
     const [showAuth, setShowAuth] = useState(false);
 
-    // Use passed state or fallback data
-    const property = state?.property || {
-        id: id,
+    // Scroll to top on mount
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
+
+    const defaultProperty = {
+        id: id || 'fallback',
         title: "Luxury Property",
         price: "$2,500,000",
         location: "Exclusive Location",
@@ -34,7 +38,20 @@ const PropertyDetails = () => {
         baths: 3,
         sqft: 3500,
         image: luxuryVilla1,
-        description: "Experience the epitome of luxury living in this stunning architectural masterpiece. featuring breathtaking views, state-of-the-art amenities, and meticulous attention to detail throughout. The open-concept living space is perfect for entertaining, while the private master suite offers a serene retreat."
+        description: "Experience the epitome of luxury living in this stunning architectural masterpiece, featuring breathtaking views, state-of-the-art amenities, and meticulous attention to detail throughout. The open-concept living space is perfect for entertaining, while the private master suite offers a serene retreat."
+    };
+
+    // Use passed state or fallback data, ensuring we have all necessary fields
+    const propertyData = state?.property || defaultProperty;
+
+    // Ensure critical fields exist by merging with defaults if missing
+    const property = {
+        ...defaultProperty,
+        ...propertyData,
+        // If the passed image is empty/null, use fallback. Check images array first.
+        image: propertyData.image || (propertyData.images && propertyData.images.length > 0 ? propertyData.images[0] : defaultProperty.image),
+        description: propertyData.description || defaultProperty.description,
+        images: propertyData.images || []
     };
 
     const relatedProperties = [
@@ -97,8 +114,10 @@ const PropertyDetails = () => {
         setTimeout(() => setIsSubmitted(false), 300); // Reset after animation
     };
 
-    // Mock images array for the gallery
-    const images = [property.image, property.image, property.image, property.image]; // In real app, these would be different
+    // Use property images if available, otherwise fallback to repeating the main image
+    const images = property.images && property.images.length > 0
+        ? property.images
+        : [property.image, property.image, property.image, property.image];
 
     const schemaData = {
         "@context": "https://schema.org",

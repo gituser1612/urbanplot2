@@ -76,17 +76,17 @@ export default function Hero() {
 
                 <motion.div
                     key={`text-${currentIndex}`}
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 40 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.5 }}
+                    transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
                 >
-                    <p className="font-sans text-luxury-gold uppercase tracking-[0.2em] mb-4 text-sm md:text-base">
+                    <p className="font-['Montserrat'] text-white/80 uppercase tracking-[0.3em] mb-6 text-xs md:text-sm font-medium">
                         {SLIDES[currentIndex].title}
                     </p>
-                    <h1 className="font-display font-medium text-4xl md:text-6xl lg:text-7xl leading-tight mb-8 drop-shadow-2xl max-w-5xl mx-auto tracking-widest">
+                    <h1 className="font-['Montserrat'] font-light text-5xl md:text-7xl lg:text-8xl leading-tight mb-8 text-white tracking-wide">
                         {SLIDES[currentIndex].headline}
                     </h1>
-                    <p className="font-sans text-gray-200 text-lg md:text-xl max-w-2xl mx-auto mb-10 drop-shadow-md">
+                    <p className="font-['Montserrat'] text-gray-200 text-sm md:text-lg max-w-xl mx-auto mb-12 tracking-wide font-light leading-relaxed">
                         {SLIDES[currentIndex].subtitle}
                     </p>
 
@@ -96,12 +96,12 @@ export default function Hero() {
                                 const element = document.getElementById('featured-listings');
                                 element?.scrollIntoView({ behavior: 'smooth' });
                             }}
-                            className="h-14 px-10 rounded-full bg-luxury-gold text-luxury-charcoal font-bold tracking-widest text-sm uppercase hover:bg-white hover:text-black transition-all duration-300 shadow-xl flex items-center gap-2"
+                            className="group h-14 px-12 bg-white text-black font-['Montserrat'] font-bold tracking-[0.2em] text-xs uppercase hover:bg-[#EAB308] hover:text-white transition-all duration-500 flex items-center gap-2"
                         >
                             Browse Properties
-                            <ArrowRight size={16} />
+                            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
                         </button>
-                        <button className="h-14 px-10 rounded-full border border-white/30 bg-black/20 backdrop-blur-md text-white font-bold tracking-widest text-sm uppercase hover:bg-white hover:text-black transition-all duration-300">
+                        <button className="h-14 px-12 border border-white/50 text-white font-['Montserrat'] font-bold tracking-[0.2em] text-xs uppercase hover:bg-white hover:text-black transition-all duration-500">
                             Explore Gallery
                         </button>
                     </div>
@@ -113,46 +113,46 @@ export default function Hero() {
             <div className="absolute inset-0 z-30 flex items-center justify-between px-4 pointer-events-none md:hidden">
                 <button
                     onClick={prevSlide}
-                    className="pointer-events-auto w-10 h-10 rounded-full border border-white/20 bg-black/20 backdrop-blur-md flex items-center justify-center text-white"
+                    className="pointer-events-auto w-10 h-10 border border-white/20 flex items-center justify-center text-white backdrop-blur-sm"
                 >
                     <ChevronLeft size={20} />
                 </button>
                 <button
                     onClick={nextSlide}
-                    className="pointer-events-auto w-10 h-10 rounded-full border border-white/20 bg-black/20 backdrop-blur-md flex items-center justify-center text-white"
+                    className="pointer-events-auto w-10 h-10 border border-white/20 flex items-center justify-center text-white backdrop-blur-sm"
                 >
                     <ChevronRight size={20} />
                 </button>
             </div>
 
             {/* Desktop Navigation Controls (Bottom Bar) */}
-            <div className="absolute bottom-8 md:bottom-12 inset-x-0 z-30 px-4 md:px-12 flex justify-center md:justify-between items-end">
+            <div className="absolute bottom-12 inset-x-0 z-30 px-12 flex justify-between items-end">
 
                 {/* Progress Indicators */}
-                <div className="flex gap-4">
+                <div className="hidden md:flex gap-4">
                     {SLIDES.map((_, idx) => (
                         <button
                             key={idx}
                             onClick={() => setCurrentIndex(idx)}
-                            className={`h-1 transition-all duration-500 rounded-full ${idx === currentIndex ? 'w-16 bg-luxury-gold' : 'w-8 bg-white/30 hover:bg-white/50'
+                            className={`h-[2px] transition-all duration-700 ${idx === currentIndex ? 'w-24 bg-white' : 'w-12 bg-white/30 hover:bg-white/50'
                                 }`}
                         />
                     ))}
                 </div>
 
                 {/* Arrows (Desktop Only) */}
-                <div className="hidden md:flex gap-4">
+                <div className="hidden md:flex gap-0">
                     <button
                         onClick={prevSlide}
-                        className="w-14 h-14 rounded-full border border-white/20 bg-black/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-luxury-gold hover:border-luxury-gold hover:text-black transition-all duration-300 group"
+                        className="w-16 h-16 border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-500 group"
                     >
-                        <ChevronLeft size={24} className="group-hover:-translate-x-1 transition-transform" />
+                        <ChevronLeft size={20} className="group-hover:-translate-x-1 transition-transform duration-300" />
                     </button>
                     <button
                         onClick={nextSlide}
-                        className="w-14 h-14 rounded-full border border-white/20 bg-black/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-luxury-gold hover:border-luxury-gold hover:text-black transition-all duration-300 group"
+                        className="w-16 h-16 border-l-0 border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all duration-500 group"
                     >
-                        <ChevronRight size={24} className="group-hover:translate-x-1 transition-transform" />
+                        <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform duration-300" />
                     </button>
                 </div>
             </div>

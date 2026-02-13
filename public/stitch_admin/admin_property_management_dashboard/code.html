@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Property Management Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#D4AF37", // Gold accent from the loading screen
+                        "primary-hover": "#B5952F",
+                        "background-light": "#F9F9F9",
+                        "background-dark": "#0F0F0F", // Deep charcoal almost black
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1A1A1A",
+                        "text-main-light": "#333333",
+                        "text-main-dark": "#E5E5E5",
+                        "text-muted-light": "#888888",
+                        "text-muted-dark": "#A0A0A0",
+                        "border-light": "#E5E5E5",
+                        "border-dark": "#333333",
+                    },
+                    fontFamily: {
+                        display: ["'Playfair Display'", "serif"], // Luxury serif
+                        sans: ["'Lato'", "sans-serif"], // Clean sans-serif
+                    },
+                    borderRadius: {
+                        DEFAULT: "4px", // Sharper corners for luxury feel
+                        'lg': "8px",
+                    },
+                },
+            },
+        };
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ccc; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #999; 
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #444;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #666;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark font-sans antialiased transition-colors duration-300 h-screen flex overflow-hidden">
+<aside class="w-64 bg-surface-dark text-white flex flex-col shadow-xl z-20 hidden md:flex shrink-0">
+<div class="h-20 flex items-center justify-center border-b border-gray-800">
+<div class="text-center">
+<h1 class="font-display text-2xl tracking-widest text-white uppercase">Urbanplot</h1>
+<p class="text-[10px] tracking-[0.2em] text-primary mt-1 uppercase">Admin Portal</p>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-8 px-4 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 bg-gray-800 rounded text-primary transition-colors" href="#">
+<span class="material-icons-outlined text-xl">apartment</span>
+<span class="text-sm font-bold tracking-wide">PROPERTIES</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800 rounded transition-colors group" href="#">
+<span class="material-icons-outlined text-xl group-hover:text-primary transition-colors">people_alt</span>
+<span class="text-sm font-medium tracking-wide">USERS</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800 rounded transition-colors group" href="#">
+<span class="material-icons-outlined text-xl group-hover:text-primary transition-colors">mark_email_unread</span>
+<span class="text-sm font-medium tracking-wide">INQUIRIES</span>
+<span class="ml-auto bg-primary text-black text-xs font-bold px-2 py-0.5 rounded-full">3</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800 rounded transition-colors group" href="#">
+<span class="material-icons-outlined text-xl group-hover:text-primary transition-colors">insights</span>
+<span class="text-sm font-medium tracking-wide">ANALYTICS</span>
+</a>
+<div class="pt-8 pb-2">
+<p class="px-4 text-xs font-bold text-gray-600 uppercase tracking-widest">System</p>
+</div>
+<a class="flex items-center gap-4 px-4 py-3 text-gray-400 hover:text-white hover:bg-gray-800 rounded transition-colors group" href="#">
+<span class="material-icons-outlined text-xl group-hover:text-primary transition-colors">settings</span>
+<span class="text-sm font-medium tracking-wide">SETTINGS</span>
+</a>
+</nav>
+<div class="p-4 border-t border-gray-800">
+<div class="flex items-center gap-3">
+<img alt="Admin Profile" class="w-10 h-10 rounded-full border-2 border-gray-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvfcqzyStxUyXzhe6XEMM2zzngwwuG8rQ2UU8SL6OGnBh_pVBtdpF99VNSIkHAAB1DKu_HoW-3HiFg8yeGQTbMLn_R3D8TcNy7KVmaeAmGRtxO8lYjYrxj6BcvBVYhSIfcKhe1Y11RijOcKjoJd7AERBq6YBq1XBxZ7-u4O21vp1K0adqDp7dS4xKaoCN6hErApjYwVX4Fmu83nVM-BNCiCCrbb_992EVdfPjKz3pPlru9G9D6PZe-XJtI5rHTbj1sIXuTiUtohkc"/>
+<div>
+<p class="text-sm font-bold text-white">Admin User</p>
+<p class="text-xs text-gray-500">Super Admin</p>
+</div>
+<button class="ml-auto text-gray-400 hover:text-white">
+<span class="material-icons-outlined">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-background-light dark:bg-background-dark relative">
+<header class="md:hidden h-16 bg-surface-dark flex items-center justify-between px-4 shrink-0">
+<span class="font-display text-xl text-white tracking-widest uppercase">Urbanplot</span>
+<button class="text-white">
+<span class="material-icons-outlined">menu</span>
+</button>
+</header>
+<header class="h-20 bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark flex items-center justify-between px-8 shrink-0">
+<h2 class="font-display text-2xl text-text-main-light dark:text-text-main-dark">Property Management</h2>
+<div class="flex items-center gap-6">
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-text-muted-light dark:text-text-muted-dark transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-outlined dark:hidden">dark_mode</span>
+<span class="material-icons-outlined hidden dark:block">light_mode</span>
+</button>
+<div class="relative hidden sm:block">
+<span class="material-icons-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-text-muted-light">search</span>
+<input class="pl-10 pr-4 py-2 bg-gray-50 dark:bg-black border border-border-light dark:border-border-dark rounded focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary text-sm w-64 text-text-main-light dark:text-text-main-dark placeholder-text-muted-light" placeholder="Search properties..." type="text"/>
+</div>
+<button class="bg-primary hover:bg-primary-hover text-black px-6 py-2.5 rounded font-bold text-sm tracking-wide transition-all shadow-lg shadow-primary/20 flex items-center gap-2">
+<span class="material-icons-outlined text-lg">add</span>
+                    ADD NEW PROPERTY
+                </button>
+</div>
+</header>
+<div class="flex-1 overflow-auto p-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-lg border border-border-light dark:border-border-dark shadow-sm flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold text-text-muted-light uppercase tracking-widest">Total Listings</span>
+<span class="material-icons-outlined text-primary">domain</span>
+</div>
+<div>
+<span class="text-3xl font-display text-text-main-light dark:text-text-main-dark">124</span>
+<span class="text-xs text-green-500 ml-2 font-bold">▲ 12%</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-lg border border-border-light dark:border-border-dark shadow-sm flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold text-text-muted-light uppercase tracking-widest">Active Inquiries</span>
+<span class="material-icons-outlined text-primary">chat_bubble_outline</span>
+</div>
+<div>
+<span class="text-3xl font-display text-text-main-light dark:text-text-main-dark">48</span>
+<span class="text-xs text-text-muted-light ml-2">Currently open</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-lg border border-border-light dark:border-border-dark shadow-sm flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold text-text-muted-light uppercase tracking-widest">Properties Sold</span>
+<span class="material-icons-outlined text-primary">check_circle</span>
+</div>
+<div>
+<span class="text-3xl font-display text-text-main-light dark:text-text-main-dark">15</span>
+<span class="text-xs text-text-muted-light ml-2">This month</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-lg border border-border-light dark:border-border-dark shadow-sm flex flex-col justify-between h-32">
+<div class="flex justify-between items-start">
+<span class="text-xs font-bold text-text-muted-light uppercase tracking-widest">Avg. Price</span>
+<span class="material-icons-outlined text-primary">attach_money</span>
+</div>
+<div>
+<span class="text-3xl font-display text-text-main-light dark:text-text-main-dark">$1.2M</span>
+<span class="text-xs text-green-500 ml-2 font-bold">▲ 4%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mb-6">
+<div class="flex space-x-1 bg-gray-100 dark:bg-gray-800 p-1 rounded">
+<button class="px-4 py-1.5 text-sm font-bold text-black bg-white shadow-sm rounded dark:bg-surface-dark dark:text-white">All Properties</button>
+<button class="px-4 py-1.5 text-sm font-medium text-text-muted-light hover:text-text-main-light dark:text-text-muted-dark dark:hover:text-white transition-colors">For Sale</button>
+<button class="px-4 py-1.5 text-sm font-medium text-text-muted-light hover:text-text-main-light dark:text-text-muted-dark dark:hover:text-white transition-colors">For Rent</button>
+<button class="px-4 py-1.5 text-sm font-medium text-text-muted-light hover:text-text-main-light dark:text-text-muted-dark dark:hover:text-white transition-colors">Sold</button>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-3 py-1.5 border border-border-light dark:border-border-dark rounded text-sm text-text-muted-light dark:text-text-muted-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-outlined text-base">filter_list</span>
+                        Filter
+                    </button>
+<button class="flex items-center gap-2 px-3 py-1.5 border border-border-light dark:border-border-dark rounded text-sm text-text-muted-light dark:text-text-muted-dark hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-outlined text-base">sort</span>
+                        Sort
+                    </button>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg border border-border-light dark:border-border-dark shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-light dark:border-border-dark bg-gray-50 dark:bg-[#151515]">
+<th class="py-4 px-6 text-xs font-bold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider w-12">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</th>
+<th class="py-4 px-6 text-xs font-bold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider">Property</th>
+<th class="py-4 px-6 text-xs font-bold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider">Location</th>
+<th class="py-4 px-6 text-xs font-bold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider">Status</th>
+<th class="py-4 px-6 text-xs font-bold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider">Price</th>
+<th class="py-4 px-6 text-xs font-bold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider">Date Listed</th>
+<th class="py-4 px-6 text-xs font-bold text-text-muted-light dark:text-text-muted-dark uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark">
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group">
+<td class="py-4 px-6">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-4">
+<img alt="Goel Ganga" class="w-12 h-12 object-cover rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2k7q-miWPtBBKH27T-M1m121OYKRjJGA5gG17-E1so6qbeXr1n6EFts_ow_bO5zJKuaN62daD19ToGX60LW25tZxl_CFBfCuTXOTZRllsvXNQXSd4CXTSPlc2FRSOCIU2wjOMgydY9SwIXDKzoZamm_mcWFtvwrVaxMFWwj2PHQKVA_wGTizriLlRDgZaXqxgAZ7Er0gLxaLf5loZaqh7k6xK41n3euUOhCzEo8lSHNj2PYIniutAPHKbFytKugGudIgiqak9OwY"/>
+<div>
+<p class="font-display font-semibold text-text-main-light dark:text-text-main-dark text-lg leading-tight">Goel Ganga</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark mt-0.5">ID: #PROP-1024</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="text-sm text-text-main-light dark:text-text-main-dark">Boriwali, USA</div>
+<div class="text-xs text-text-muted-light dark:text-text-muted-dark">2 Beds • 2 Baths</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800">
+                                    Published
+                                </span>
+</td>
+<td class="py-4 px-6">
+<p class="text-sm font-bold text-text-main-light dark:text-text-main-dark">$250,000</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark">Deposit: 10%</p>
+</td>
+<td class="py-4 px-6 text-sm text-text-muted-light dark:text-text-muted-dark">
+                                Oct 24, 2023
+                            </td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-text-muted-light hover:text-primary dark:text-text-muted-dark dark:hover:text-primary transition-colors" title="Edit">
+<span class="material-icons-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 text-text-muted-light hover:text-red-500 dark:text-text-muted-dark dark:hover:text-red-400 transition-colors" title="Delete">
+<span class="material-icons-outlined text-lg">delete</span>
+</button>
+<button class="p-1.5 text-text-muted-light hover:text-text-main-light dark:text-text-muted-dark dark:hover:text-white transition-colors" title="More">
+<span class="material-icons-outlined text-lg">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group">
+<td class="py-4 px-6">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-4">
+<img alt="Villa Serenity" class="w-12 h-12 object-cover rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5a_KHqs8RrnThmCizxz_f5yWVV03xZag3_iKM6SezlI-Jz-B5IDSEGHBJWrcP3MZ5vlY68CC_upPNy1TySyC5W-fzTFOMG2JHNoO7q9P24rqBYe9N9qgX3zi8pNZ8Uo3PR_JcrIa-yTst-QAirHNVCxsPuKPLMNweY-b6tGhVQwlHycMByK234IIy-hS3chg5jPJuVRDrl50Mje1uK_9HAeS7Khrz_eJg83MkJgpW-r4GCbFbXlUowWvTCynddMOTM9J8ofYaySg"/>
+<div>
+<p class="font-display font-semibold text-text-main-light dark:text-text-main-dark text-lg leading-tight">Villa Serenity</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark mt-0.5">ID: #PROP-1025</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="text-sm text-text-main-light dark:text-text-main-dark">Beverly Hills, CA</div>
+<div class="text-xs text-text-muted-light dark:text-text-muted-dark">5 Beds • 4 Baths</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-800">
+                                    Pending
+                                </span>
+</td>
+<td class="py-4 px-6">
+<p class="text-sm font-bold text-text-main-light dark:text-text-main-dark">$4,500,000</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark">Deposit: 15%</p>
+</td>
+<td class="py-4 px-6 text-sm text-text-muted-light dark:text-text-muted-dark">
+                                Oct 20, 2023
+                            </td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-text-muted-light hover:text-primary dark:text-text-muted-dark dark:hover:text-primary transition-colors">
+<span class="material-icons-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 text-text-muted-light hover:text-red-500 dark:text-text-muted-dark dark:hover:text-red-400 transition-colors">
+<span class="material-icons-outlined text-lg">delete</span>
+</button>
+<button class="p-1.5 text-text-muted-light hover:text-text-main-light dark:text-text-muted-dark dark:hover:text-white transition-colors">
+<span class="material-icons-outlined text-lg">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group">
+<td class="py-4 px-6">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-4">
+<img alt="Azure Heights" class="w-12 h-12 object-cover rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdVOZE4gpJbbwbQL1Cr5HJeMtMUjWVmVRXICpTOp_EqfXUKBN2JKBnXySpUIc_FgYoRTbTHm9huMlP_rD2wj6S_iSTw6H6fQEzGt0p1p2d1urzLb-1THAWMlns1KcZ-zHnx9Pp4jqnLpuZB-SUamhphg5ktWzmwDZ6W34Z7ysRSNAp3g9JDJeEpo8fX-1ZR7fV4wybifadOssOSPezQtuHykhJ-f-y8tlK_QGwuryHmjApjGuiajdB3rZ6mWK87AZzgC4Va4J_e-o"/>
+<div>
+<p class="font-display font-semibold text-text-main-light dark:text-text-main-dark text-lg leading-tight">Azure Heights</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark mt-0.5">ID: #PROP-1026</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="text-sm text-text-main-light dark:text-text-main-dark">Miami, FL</div>
+<div class="text-xs text-text-muted-light dark:text-text-muted-dark">3 Beds • 2.5 Baths</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-400 border border-gray-200 dark:border-gray-700">
+                                    Draft
+                                </span>
+</td>
+<td class="py-4 px-6">
+<p class="text-sm font-bold text-text-main-light dark:text-text-main-dark">$850,000</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark">Deposit: 5%</p>
+</td>
+<td class="py-4 px-6 text-sm text-text-muted-light dark:text-text-muted-dark">
+                                Oct 18, 2023
+                            </td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-text-muted-light hover:text-primary dark:text-text-muted-dark dark:hover:text-primary transition-colors">
+<span class="material-icons-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 text-text-muted-light hover:text-red-500 dark:text-text-muted-dark dark:hover:text-red-400 transition-colors">
+<span class="material-icons-outlined text-lg">delete</span>
+</button>
+<button class="p-1.5 text-text-muted-light hover:text-text-main-light dark:text-text-muted-dark dark:hover:text-white transition-colors">
+<span class="material-icons-outlined text-lg">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group">
+<td class="py-4 px-6">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-4">
+<img alt="Modern Loft" class="w-12 h-12 object-cover rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuZ5AQGCLolSghXpSQ7nXwFSyYm4atWLM3OH4PtYQa5r-c3V7t8Zwq8PcREPE9qQyVBsaBgIbkE6Q2TbxNXa3RnqX2rsFLRBjjSL8_CXuSPguqTQKZVXkBt7LGRL1Xzz52uy64rlULaozYnBdAUzVBGB5Wa-pXWXKEhsrX_964OBXWilW8JfI9r2Ibx6blThrzvxmue0dK83Y0IqcS4KAb_k_kbvkDpGjH5XgxrifU481dcPcErs-2DuUIORJT_h9VwVJG7BN-dik"/>
+<div>
+<p class="font-display font-semibold text-text-main-light dark:text-text-main-dark text-lg leading-tight">Downtown Loft</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark mt-0.5">ID: #PROP-1028</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="text-sm text-text-main-light dark:text-text-main-dark">New York, NY</div>
+<div class="text-xs text-text-muted-light dark:text-text-muted-dark">1 Bed • 1 Bath</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400 border border-red-200 dark:border-red-800">
+                                    Sold
+                                </span>
+</td>
+<td class="py-4 px-6">
+<p class="text-sm font-bold text-text-main-light dark:text-text-main-dark">$1,200,000</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark">Paid in Full</p>
+</td>
+<td class="py-4 px-6 text-sm text-text-muted-light dark:text-text-muted-dark">
+                                Oct 15, 2023
+                            </td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-text-muted-light hover:text-primary dark:text-text-muted-dark dark:hover:text-primary transition-colors">
+<span class="material-icons-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 text-text-muted-light hover:text-red-500 dark:text-text-muted-dark dark:hover:text-red-400 transition-colors">
+<span class="material-icons-outlined text-lg">delete</span>
+</button>
+<button class="p-1.5 text-text-muted-light hover:text-text-main-light dark:text-text-muted-dark dark:hover:text-white transition-colors">
+<span class="material-icons-outlined text-lg">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors group">
+<td class="py-4 px-6">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-transparent" type="checkbox"/>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-4">
+<img alt="Skyline Penthouse" class="w-12 h-12 object-cover rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDzADuf0E-MaefPjanlNJ-cRDOM1m24BzzXsAL7Rxq1eBA-YBJTJaAkqXVOJAUpyiD0fCE06VIevAgJ3zNjxfO3hDn631Sb38l6auUNSVrMCc1PANN0JWVRtZ-M3XuQcVu3ezBy21s5SVImLo_9M6NsxS2htqVIrsHYdGCqh4w6D6rffp2kZDJGOPDzqhwX3urgBRjYKff00qtMXN6YsqvwqULmmcjsiDfrXVlsDkx9iEEXy8EaJwFH2VEVQ0qS8dZgDKZFrN0S5o"/>
+<div>
+<p class="font-display font-semibold text-text-main-light dark:text-text-main-dark text-lg leading-tight">Skyline Penthouse</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark mt-0.5">ID: #PROP-1030</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<div class="text-sm text-text-main-light dark:text-text-main-dark">Chicago, IL</div>
+<div class="text-xs text-text-muted-light dark:text-text-muted-dark">4 Beds • 3.5 Baths</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800">
+                                    Published
+                                </span>
+</td>
+<td class="py-4 px-6">
+<p class="text-sm font-bold text-text-main-light dark:text-text-main-dark">$3,100,000</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark">Deposit: 10%</p>
+</td>
+<td class="py-4 px-6 text-sm text-text-muted-light dark:text-text-muted-dark">
+                                Oct 12, 2023
+                            </td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-text-muted-light hover:text-primary dark:text-text-muted-dark dark:hover:text-primary transition-colors">
+<span class="material-icons-outlined text-lg">edit</span>
+</button>
+<button class="p-1.5 text-text-muted-light hover:text-red-500 dark:text-text-muted-dark dark:hover:text-red-400 transition-colors">
+<span class="material-icons-outlined text-lg">delete</span>
+</button>
+<button class="p-1.5 text-text-muted-light hover:text-text-main-light dark:text-text-muted-dark dark:hover:text-white transition-colors">
+<span class="material-icons-outlined text-lg">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-6 py-4 border-t border-border-light dark:border-border-dark flex items-center justify-between">
+<div class="text-sm text-text-muted-light dark:text-text-muted-dark">
+                        Showing <span class="font-bold text-text-main-light dark:text-text-main-dark">1-5</span> of <span class="font-bold text-text-main-light dark:text-text-main-dark">124</span> properties
+                    </div>
+<div class="flex space-x-1">
+<button class="px-3 py-1 rounded border border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-50">
+<span class="material-icons-outlined text-sm">chevron_left</span>
+</button>
+<button class="px-3 py-1 rounded border border-primary bg-primary text-black font-bold">1</button>
+<button class="px-3 py-1 rounded border border-border-light dark:border-border-dark text-text-main-light dark:text-text-main-dark hover:bg-gray-100 dark:hover:bg-gray-800">2</button>
+<button class="px-3 py-1 rounded border border-border-light dark:border-border-dark text-text-main-light dark:text-text-main-dark hover:bg-gray-100 dark:hover:bg-gray-800">3</button>
+<span class="px-2 py-1 text-text-muted-light dark:text-text-muted-dark">...</span>
+<button class="px-3 py-1 rounded border border-border-light dark:border-border-dark text-text-main-light dark:text-text-main-dark hover:bg-gray-100 dark:hover:bg-gray-800">12</button>
+<button class="px-3 py-1 rounded border border-border-light dark:border-border-dark text-text-muted-light dark:text-text-muted-dark hover:bg-gray-100 dark:hover:bg-gray-800">
+<span class="material-icons-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<footer class="mt-8 mb-4 text-center text-xs text-text-muted-light dark:text-text-muted-dark">
+                © 2023 Urbanplot Real Estate. All rights reserved.
+            </footer>
+</div>
+</main>
+
+</body></html>

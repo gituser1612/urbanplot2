@@ -1,21 +1,22 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
-import { Search, Heart, User, Menu, X, LogOut } from 'lucide-react';
+import { Search, Heart, User, Menu, X } from 'lucide-react';
 import clsx from 'clsx';
 import { useWishlist } from '../contexts/WishlistContext';
 import { useAuth } from '../contexts/AuthContext';
+import UserMenu from './UserMenu';
 
-export default function Navbar({ variant = 'transparent' }) {
+import ContactModal from './ContactModal';
+
+export default function Navbar({ onLoginClick, variant = 'transparent' }) {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+    const [isContactModalOpen, setIsContactModalOpen] = useState(false);
     const { scrollY } = useScroll();
     const { wishlist } = useWishlist();
-    const { user, signOut } = useAuth();
-
-    const handleLogout = async () => {
-        await signOut();
-    };
+    const { user, logout } = useAuth();
 
     useMotionValueEvent(scrollY, "change", (latest) => {
         setIsScrolled(latest > 50);
@@ -42,19 +43,17 @@ export default function Navbar({ variant = 'transparent' }) {
     }, [isMobileMenuOpen]);
 
     const navLinks = [
-        { name: 'Buy', path: '/properties' },
-        { name: 'Rent', path: '/properties' },
-        { name: 'Sell', path: '/add-property' },
-        { name: 'Featured', path: '/' },
-        { name: 'Agents', path: '/contact' }
+        { name: 'Buy', href: '/properties?type=buy' },
+        { name: 'Rent', href: '/properties?type=rent' },
+        { name: 'Featured', href: '#featured-listings' }, // Updated to anchor
+        { name: 'Contact', action: () => setIsContactModalOpen(true) } // Updated to action
     ];
 
     const mobileLinks = [
-        { name: 'Buy Properties', href: '/properties' },
-        { name: 'Rentals', href: '/properties' },
-        { name: 'Sell Your Home', href: '/add-property' },
-        { name: 'Our Agents', href: '/contact' },
-        { name: 'Journal', href: '#' }
+        { name: 'Buy', href: '#' },
+        { name: 'Rent', href: '#' },
+        { name: 'Featured', href: '#' },
+        { name: 'Contact', href: '#' },
     ];
 
     return (
@@ -83,69 +82,82 @@ export default function Navbar({ variant = 'transparent' }) {
                 {/* CENTER: NAV LINKS (Desktop) */}
                 <div className="hidden lg:flex items-center gap-14">
                     {navLinks.map((link, i) => (
-                        <Link
-                            key={link.name}
-                            to={link.path}
-                            className="relative text-[11px] uppercase tracking-[0.27em] text-[rgba(245,245,240,0.6)] hover:text-[#F5F5F0] transition-colors duration-400 font-light font-['Montserrat'] group py-2"
-                        >
-                            {link.name}
-                            <span className="absolute bottom-0 left-0 w-full h-[1px] bg-[#d4a574] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-350 ease-[cubic-bezier(0.4,0,0.2,1)] origin-left mt-2" style={{ top: 'calc(100% + 2px)' }} />
-                        </Link>
+                        link.action ? (
+                            <button
+                                key={link.name}
+                                onClick={link.action}
+                                className="relative text-[11px] uppercase tracking-[0.27em] text-[rgba(245,245,240,0.6)] hover:text-[#F5F5F0] transition-colors duration-400 font-light font-['Montserrat'] group py-2"
+                            >
+                                {link.name}
+                                <span className="absolute bottom-0 left-0 w-full h-[1px] bg-[#d4a574] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-350 ease-[cubic-bezier(0.4,0,0.2,1)] origin-left mt-2" style={{ top: 'calc(100% + 2px)' }} />
+                            </button>
+                        ) : (
+                            <Link
+                                key={link.name}
+                                to={link.href}
+                                className="relative text-[11px] uppercase tracking-[0.27em] text-[rgba(245,245,240,0.6)] hover:text-[#F5F5F0] transition-colors duration-400 font-light font-['Montserrat'] group py-2"
+                            >
+                                {link.name}
+                                <span className="absolute bottom-0 left-0 w-full h-[1px] bg-[#d4a574] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-350 ease-[cubic-bezier(0.4,0,0.2,1)] origin-left mt-2" style={{ top: 'calc(100% + 2px)' }} />
+                            </Link>
+                        )
                     ))}
                 </div>
 
                 {/* RIGHT: ACTION BUTTONS */}
                 <div className="flex items-center gap-6">
                     {/* Search Icon */}
-                    <button
+                    <Link
+                        to="/search"
                         className="w-10 h-10 rounded-full flex items-center justify-center text-[rgba(245,245,240,0.6)] hover:text-[#d4a574] hover:bg-white/5 hover:border hover:border-[#d4a574]/30 hover:scale-105 active:scale-95 transition-all duration-350"
                     >
                         <Search strokeWidth={1.5} size={20} />
-                    </button>
-
-                    {/* Heart Icon (Desktop) */}
-                    <Link to="/wishlist" className="hidden md:flex relative group/wishlist">
-                        <div className="w-10 h-10 rounded-full flex items-center justify-center text-[rgba(245,245,240,0.6)] hover:text-[#d4a574] hover:bg-white/5 hover:border hover:border-[#d4a574]/30 transition-all duration-350">
-                            <Heart strokeWidth={1.5} size={20} />
-                        </div>
-                        {wishlist.length > 0 && (
-                            <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#d4a574] text-white text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-[#0D0D0D]">
-                                {wishlist.length}
-                            </span>
-                        )}
                     </Link>
 
-                    {/* Auth UI */}
                     {user ? (
-                        <button
-                            onClick={handleLogout}
-                            className="hidden md:flex w-10 h-10 rounded-full items-center justify-center text-[rgba(245,245,240,0.6)] hover:text-[#d4a574] hover:bg-white/5 hover:border hover:border-[#d4a574]/30 hover:scale-105 active:scale-95 transition-all duration-350"
-                            title="Sign Out"
-                        >
-                            <LogOut strokeWidth={1.5} size={20} />
-                        </button>
-                    ) : (
                         <>
-                            {/* Signup Link (Desktop) */}
-                            <Link
-                                to="/signup"
-                                className="hidden md:flex items-center justify-center px-5 py-2 rounded-full border border-white/20 text-[#F5F5F0] hover:bg-[#d4a574] hover:border-[#d4a574] hover:text-[#0D0D0D] transition-all duration-300 text-xs uppercase tracking-widest font-medium mr-2"
-                            >
-                                Sign Up
+                            {/* Heart Icon (Desktop) */}
+                            <Link to="/wishlist" className="hidden md:flex relative group/wishlist">
+                                <div className="w-10 h-10 rounded-full flex items-center justify-center text-[rgba(245,245,240,0.6)] hover:text-[#d4a574] hover:bg-white/5 hover:border hover:border-[#d4a574]/30 transition-all duration-350">
+                                    <Heart strokeWidth={1.5} size={20} />
+                                </div>
+                                {wishlist.length > 0 && (
+                                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#d4a574] text-white text-[10px] font-bold flex items-center justify-center rounded-full border-2 border-[#0D0D0D]">
+                                        {wishlist.length}
+                                    </span>
+                                )}
                             </Link>
 
-                            {/* User Icon (Desktop) */}
-                            <Link
-                                to="/login"
-                                className="hidden md:flex w-10 h-10 rounded-full items-center justify-center text-[rgba(245,245,240,0.6)] hover:text-[#d4a574] hover:bg-white/5 hover:border hover:border-[#d4a574]/30 hover:scale-105 active:scale-95 transition-all duration-350"
-                                aria-label="Account"
-                            >
-                                <User strokeWidth={1.5} size={20} />
-                            </Link>
+                            {/* User Menu Dropdown (Desktop) */}
+                            <div className="hidden md:block relative">
+                                <button
+                                    onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
+                                    className="hidden md:flex w-10 h-10 rounded-full items-center justify-center text-[rgba(245,245,240,0.6)] hover:text-[#d4a574] hover:bg-white/5 hover:border hover:border-[#d4a574]/30 hover:scale-105 active:scale-95 transition-all duration-350"
+                                    aria-label="Account"
+                                >
+                                    <User strokeWidth={1.5} size={20} />
+                                </button>
+
+                                <AnimatePresence>
+                                    {isUserMenuOpen && (
+                                        <UserMenu
+                                            user={user}
+                                            logout={logout}
+                                            onClose={() => setIsUserMenuOpen(false)}
+                                        />
+                                    )}
+                                </AnimatePresence>
+                            </div>
                         </>
+                    ) : (
+                        /* Login Link (Desktop) */
+                        <Link
+                            to="/login"
+                            className="hidden md:flex px-6 py-2 rounded-full border border-[rgba(245,245,240,0.2)] text-[rgba(245,245,240,0.8)] text-xs font-bold uppercase tracking-widest hover:border-[#d4a574] hover:text-[#d4a574] transition-all duration-350"
+                        >
+                            Login
+                        </Link>
                     )}
-
-
 
                     {/* Mobile Menu Toggle */}
                     <button
@@ -155,10 +167,10 @@ export default function Navbar({ variant = 'transparent' }) {
                         <Menu strokeWidth={1.5} size={24} />
                     </button>
                 </div>
-            </motion.nav>
+            </motion.nav >
 
             {/* MOBILE MENU DRAWER */}
-            <AnimatePresence>
+            < AnimatePresence >
                 {isMobileMenuOpen && (
                     <>
                         {/* Backdrop */}
@@ -212,49 +224,35 @@ export default function Navbar({ variant = 'transparent' }) {
                                 <div className="w-full h-[1px] bg-[#F5F5F0]/10 my-10" />
 
                                 <div className="grid grid-cols-2 gap-y-6 gap-x-4">
-                                    {[
-                                        ...(user ? [] : [
-                                            { name: 'Login', href: '/login' },
-                                            { name: 'Sign Up', href: '/signup' }
-                                        ]),
-                                        { name: 'Contact', href: '/contact' },
-                                        { name: 'Properties', href: '/properties' }
-                                    ].map((item, i) => (
-                                        <Link
-                                            key={item.name}
-                                            to={item.href}
-                                            onClick={() => setIsMobileMenuOpen(false)}
+                                    {['My Account', 'Favorites', 'Contact', 'Settings'].map((item, i) => (
+                                        <motion.a
+                                            key={item}
+                                            href="#"
                                             className="font-sans text-xs uppercase tracking-[0.2em] text-[#F5F5F0]/50 hover:text-[#d4a574] transition-colors flex items-center gap-2"
+                                            initial={{ opacity: 0 }}
+                                            animate={{ opacity: 1 }}
+                                            transition={{ delay: 0.4 + (i * 0.05) }}
                                         >
                                             <div className="w-1 h-1 rounded-full bg-[#d4a574]" />
-                                            {item.name}
-                                        </Link>
+                                            {item}
+                                        </motion.a>
                                     ))}
-                                    {user && (
-                                        <button
-                                            onClick={() => {
-                                                handleLogout();
-                                                setIsMobileMenuOpen(false);
-                                            }}
-                                            className="font-sans text-xs uppercase tracking-[0.2em] text-[#F5F5F0]/50 hover:text-[#d4a574] transition-colors flex items-center gap-2 text-left"
-                                        >
-                                            <div className="w-1 h-1 rounded-full bg-[#d4a574]" />
-                                            Log Out
-                                        </button>
-                                    )}
                                 </div>
                             </div>
 
                             {/* Drawer Footer */}
                             <div className="p-8 border-t border-[#F5F5F0]/5">
-                                <Link to="/add-property" onClick={() => setIsMobileMenuOpen(false)} className="block w-full text-center py-4 border border-[#d4a574]/30 text-[#d4a574] font-sans text-xs uppercase tracking-[0.2em] hover:bg-[#d4a574] hover:text-[#0D0D0D] transition-all duration-300">
+                                <button className="w-full py-4 border border-[#d4a574]/30 text-[#d4a574] font-sans text-xs uppercase tracking-[0.2em] hover:bg-[#d4a574] hover:text-[#0D0D0D] transition-all duration-300">
                                     List Your Property
-                                </Link>
+                                </button>
                             </div>
                         </motion.div>
                     </>
-                )}
+                )
+                }
             </AnimatePresence>
+
+            <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />
         </>
     );
 }

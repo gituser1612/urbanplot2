@@ -5,6 +5,10 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-luxury-cream text-luxury-charcoal font-sans antialiased overflow-x-hidden;
   }
@@ -42,5 +46,19 @@
 
   .pause-animation {
     animation-play-state: paused;
+  }
+
+  @keyframes marquee-reverse {
+    0% {
+      transform: translateX(-33.33%);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  .animate-marquee-reverse {
+    animation: marquee-reverse 50s linear infinite;
   }
 }

@@ -81,7 +81,7 @@ export default function Wishlist() {
                         <p className="text-luxury-charcoal/50 font-sans mb-8 max-w-md">
                             Browse our exclusive listings and discover the property that speaks to you.
                         </p>
-                        <a href="/" className="btn-primary rounded-full shadow-lg">
+                        <a href="/properties" className="btn-primary rounded-full shadow-lg">
                             Browse Properties
                         </a>
                     </motion.div>

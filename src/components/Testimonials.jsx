@@ -1,6 +1,5 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring, useMotionValue, useVelocity, useAnimationFrame } from 'framer-motion';
-import { Quote, Star } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Quote } from 'lucide-react';
 
 const TESTIMONIALS = [
     {
@@ -45,75 +44,66 @@ const TESTIMONIALS = [
     }
 ];
 
-const TestimonialCard = ({ data }) => (
-    <div className="w-[400px] bg-white p-8 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.05)] border border-luxury-charcoal/5 flex-shrink-0 mx-4 group hover:border-luxury-gold/30 transition-colors duration-500">
-        <div className="flex gap-1 mb-6">
-            {[...Array(5)].map((_, i) => (
-                <Star key={i} size={14} className="fill-luxury-gold text-luxury-gold" />
-            ))}
-        </div>
-
-        <div className="mb-6 relative">
-            <Quote className="absolute -top-2 -left-2 text-luxury-gold/20 w-8 h-8 transform -scale-x-100" />
-            <p className="font-serif text-xl italic text-luxury-charcoal leading-relaxed relative z-10 pl-4">
+const TestimonialCard = ({ data, index }) => (
+    <motion.div
+        className="w-[350px] md:w-[450px] flex-shrink-0 mr-16"
+        initial={{ opacity: 0, x: 50 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        transition={{ duration: 1, delay: index * 0.2, ease: "easeOut" }}
+        viewport={{ once: true }}
+    >
+        <div className="mb-8">
+            <Quote className="text-[#EAB308] w-8 h-8 mb-6 transform rotate-180" strokeWidth={1} />
+            <p className="font-['Montserrat'] text-xl md:text-2xl font-light leading-relaxed text-[#0D0D0D]">
                 "{data.text}"
             </p>
         </div>
 
-        <div className="flex items-center gap-4 border-t border-gray-100 pt-6">
-            <img src={data.image} alt={data.name} className="w-12 h-12 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+        <div className="flex items-center gap-4">
+            <div className="w-12 h-12 overflow-hidden bg-gray-100">
+                <img
+                    src={data.image}
+                    alt={data.name}
+                    className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-500"
+                />
+            </div>
             <div>
-                <h4 className="font-sans font-bold text-sm text-luxury-charcoal">{data.name}</h4>
-                <p className="font-sans text-xs text-luxury-charcoal/60">{data.role}, {data.location}</p>
+                <h4 className="font-['Montserrat'] font-bold text-xs uppercase tracking-[0.2em] text-[#0D0D0D] mb-1">
+                    {data.name}
+                </h4>
+                <p className="font-['Montserrat'] text-[10px] text-gray-500 uppercase tracking-widest">
+                    {data.role}, {data.location}
+                </p>
             </div>
         </div>
-    </div>
+    </motion.div>
 );
 
 export default function Testimonials() {
     return (
-        <section className="py-32 bg-luxury-cream overflow-hidden relative">
-            <div className="max-w-7xl mx-auto px-4 md:px-8 mb-16 relative z-10">
-                <h2 className="font-['Montserrat'] font-bold text-3xl md:text-4xl text-luxury-charcoal mb-4 text-center">Client Stories</h2>
-                <div className="h-1 w-20 bg-luxury-gold mx-auto" />
-                <p className="mt-4 text-center text-luxury-charcoal/60 max-w-2xl mx-auto">
-                    Join the exclusive circle of homeowners who found their perfect match with UrbanPlot.
-                </p>
-            </div>
+        <section className="py-32 bg-[#F5F5F7] overflow-hidden select-none">
+            <div className="max-w-[1600px] mx-auto px-6 md:px-12">
+                <div className="flex items-end justify-between mb-24">
+                    <h2 className="font-['Montserrat'] font-light text-3xl md:text-5xl uppercase tracking-[0.1em] text-[#0D0D0D]">
+                        Client Stories
+                    </h2>
+                    <div className="hidden md:block w-32 h-px bg-[#0D0D0D]/20" />
+                </div>
 
-            {/* Infinite Scroll Container */}
-            <div className="flex overflow-hidden relative group/track">
-                {/* Gradient Masks */}
-                <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-luxury-cream to-transparent z-10" />
-                <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-luxury-cream to-transparent z-10" />
+                {/* Moving Testimonials Animation */}
+                <div className="relative overflow-hidden group">
+                    {/* Gradient Masks */}
+                    <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#F5F5F7] to-transparent z-10 pointer-events-none" />
+                    <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#F5F5F7] to-transparent z-10 pointer-events-none" />
 
-                <motion.div
-                    className="flex"
-                    animate={{
-                        x: [0, -100 * TESTIMONIALS.length * 2] // Arbitrary large number to keep it moving, reset via loop logic usually better but CSS marquee easier for simple loop
-                    }}
-                    style={{
-                        width: "max-content"
-                    }}
-                >
-                    {/* 
-                      Simpler framer motion marquee approach: 
-                      Use CSS animation for infinite loop or Framer's built-in animate 
-                   */}
-                    <MarqueeContent />
-                </motion.div>
+                    <div className="flex gap-8 animate-marquee-reverse hover:pause-animation w-max">
+                        {/* Triple the items to ensure smooth infinite loop coverage */}
+                        {[...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS].map((item, idx) => (
+                            <TestimonialCard key={`${item.id}-${idx}`} data={item} index={idx} />
+                        ))}
+                    </div>
+                </div>
             </div>
         </section>
     );
 }
-
-const MarqueeContent = () => {
-    return (
-        <div className="flex animate-marquee group-hover/track:pause-animation">
-            {/* Double the list to create seamless loop */}
-            {[...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS].map((item, idx) => (
-                <TestimonialCard key={`${item.id}-${idx}`} data={item} />
-            ))}
-        </div>
-    );
-};

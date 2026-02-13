@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add New Property - Admin Portal</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f4c025",
+                        "primary-hover": "#dca912",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#221e10",
+                        "surface-dark": "#2e291b",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark mode luxury feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #221e10; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3d3623; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f4c025; 
+        }
+        
+        .glass-panel {
+            background: rgba(46, 41, 27, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(244, 192, 37, 0.1);
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-200 antialiased h-screen flex overflow-hidden selection:bg-primary selection:text-black">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-surface-dark border-r border-gray-200 dark:border-gray-800 flex flex-col justify-between hidden md:flex z-20">
+<div>
+<!-- Logo Area -->
+<div class="h-20 flex items-center px-8 border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-background-dark font-bold text-lg">L</div>
+<span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">LUX<span class="text-primary">ESTATE</span></span>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="mt-8 px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-primary/10 hover:text-gray-900 dark:hover:text-primary transition-colors" href="#">
+<span class="material-icons text-[20px]">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary transition-colors relative" href="#">
+<!-- Active Indicator -->
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-primary rounded-r-full"></div>
+<span class="material-icons text-[20px]">villa</span>
+<span class="font-medium">Properties</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-primary/10 hover:text-gray-900 dark:hover:text-primary transition-colors" href="#">
+<span class="material-icons text-[20px]">mail</span>
+<span class="font-medium">Inquiries</span>
+<span class="ml-auto bg-primary text-background-dark text-xs font-bold px-2 py-0.5 rounded-full">4</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-primary/10 hover:text-gray-900 dark:hover:text-primary transition-colors" href="#">
+<span class="material-icons text-[20px]">people</span>
+<span class="font-medium">Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-primary/10 hover:text-gray-900 dark:hover:text-primary transition-colors" href="#">
+<span class="material-icons text-[20px]">analytics</span>
+<span class="font-medium">Analytics</span>
+</a>
+</nav>
+</div>
+<!-- User Profile / Settings -->
+<div class="p-4 border-t border-gray-200 dark:border-gray-800">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-primary/10 hover:text-gray-900 dark:hover:text-primary transition-colors mb-2" href="#">
+<span class="material-icons text-[20px]">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+<div class="flex items-center gap-3 px-4 py-3">
+<div class="relative">
+<img alt="Admin user profile picture" class="w-10 h-10 rounded-full border-2 border-primary/50 object-cover" data-alt="Close up of a man's face smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1kw1zkeg_f5t9fg7SO-ZxYTeoPF9OoGt_keR0rE9znLk4MOLfnbO6EjcGtMPafCusc_J8cbgZQB-fgjOvcTHQQabQlge-T_jXicCffuLy_lud1sde7EbgioMCy0vsClyol5RFwjvqxwf0AAzxMx1g2eywixG_zCelmAQ517ZbAAWVydXsmMXgOEU1Bn5JKAdPFBjU4TsHriAiQHQSlwkQVkEakcmrAbhsISVRXmeRT2MxWepTfNaJI9cASFMPQ89qWud6bvYjLZI"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white dark:border-surface-dark rounded-full"></div>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-semibold text-gray-900 dark:text-white truncate">Alex Morgan</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 truncate">Super Admin</p>
+</div>
+<button class="text-gray-400 hover:text-white">
+<span class="material-icons text-[20px]">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden relative">
+<!-- Top Bar -->
+<header class="h-20 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 flex items-center justify-between px-8 z-10 sticky top-0">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-gray-500">
+<span class="material-icons">menu</span>
+</button>
+<h1 class="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">Add New Property</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-5 py-2.5 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors border border-gray-300 dark:border-gray-700">
+                    Save Draft
+                </button>
+<button class="px-6 py-2.5 rounded-lg text-sm font-bold bg-primary text-background-dark hover:bg-primary-hover shadow-[0_0_15px_-3px_rgba(244,192,37,0.4)] transition-all transform active:scale-95">
+                    Publish Listing
+                </button>
+</div>
+</header>
+<!-- Scrollable Form Area -->
+<div class="flex-1 overflow-y-auto p-4 md:p-8 relative">
+<div class="max-w-5xl mx-auto flex gap-8">
+<!-- Form Content -->
+<div class="flex-1 space-y-8 pb-20">
+<!-- Section: Basic Information -->
+<section class="bg-white dark:bg-surface-dark rounded-xl p-8 shadow-sm border border-gray-200 dark:border-gray-800" id="basic-info">
+<div class="flex items-center gap-3 mb-6">
+<span class="bg-primary/20 text-primary p-2 rounded-lg material-icons">article</span>
+<h2 class="text-xl font-bold text-gray-900 dark:text-white">Basic Information</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="col-span-1 md:col-span-2">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="title">Property Title</label>
+<input class="w-full bg-gray-50 dark:bg-background-dark/50 border border-gray-300 dark:border-gray-700 rounded-lg px-4 py-3 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none placeholder-gray-400 dark:placeholder-gray-600" id="title" placeholder="e.g. Modern Villa with Ocean View" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="price">Price (USD)</label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400 font-medium">$</span>
+<input class="w-full bg-gray-50 dark:bg-background-dark/50 border border-gray-300 dark:border-gray-700 rounded-lg pl-8 pr-4 py-3 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none" id="price" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="type">Property Type</label>
+<select class="w-full bg-gray-50 dark:bg-background-dark/50 border border-gray-300 dark:border-gray-700 rounded-lg px-4 py-3 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none appearance-none" id="type">
+<option disabled="" selected="" value="">Select Type</option>
+<option value="villa">Luxury Villa</option>
+<option value="penthouse">Penthouse</option>
+<option value="mansion">Mansion</option>
+<option value="apartment">Apartment</option>
+</select>
+</div>
+<div class="col-span-1 md:col-span-2">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2" for="description">Description</label>
+<textarea class="w-full bg-gray-50 dark:bg-background-dark/50 border border-gray-300 dark:border-gray-700 rounded-lg px-4 py-3 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none resize-none" id="description" placeholder="Describe the property highlights, neighborhood, and unique features..." rows="5"></textarea>
+<p class="text-right text-xs text-gray-400 mt-1">0/2000 characters</p>
+</div>
+</div>
+</section>
+<!-- Section: Location -->
+<section class="bg-white dark:bg-surface-dark rounded-xl p-8 shadow-sm border border-gray-200 dark:border-gray-800 scroll-mt-24" id="location">
+<div class="flex items-center gap-3 mb-6">
+<span class="bg-primary/20 text-primary p-2 rounded-lg material-icons">location_on</span>
+<h2 class="text-xl font-bold text-gray-900 dark:text-white">Location</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div class="col-span-1 md:col-span-2">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Address</label>
+<input class="w-full bg-gray-50 dark:bg-background-dark/50 border border-gray-300 dark:border-gray-700 rounded-lg px-4 py-3 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none" placeholder="Start typing address..." type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">City</label>
+<input class="w-full bg-gray-50 dark:bg-background-dark/50 border border-gray-300 dark:border-gray-700 rounded-lg px-4 py-3 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none" placeholder="City" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Zip Code</label>
+<input class="w-full bg-gray-50 dark:bg-background-dark/50 border border-gray-300 dark:border-gray-700 rounded-lg px-4 py-3 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none" placeholder="Zip Code" type="text"/>
+</div>
+</div>
+<!-- Map Placeholder -->
+<div class="w-full h-64 rounded-xl overflow-hidden relative border border-gray-200 dark:border-gray-700 group cursor-pointer">
+<img alt="Map View of City" class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity" data-alt="Satellite map view of a city" data-location="Los Angeles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn_Ra6NXf_0lEpfOUJA8ZeNctJKf6kM6giSX-LYo1tXFxm4mja7MLe8OXIf6PwtCy6p-zUja3nkZtRyl3t9h9qDmz3EBDhjyTYjyJZ2TWcVTXIsMBZfWU5A8zEQ_DCOZdMXjbnCwdPlBXSQuShME9eDWmdWHsyviizTPpLcJlv6-RSmct8H4zTQKa2tOrmz6YGrtlInADhiwY0-Ju4r-Q8VgonF3qZNkhv3fMwsAD-KPt3tQQEZPNcdouEYr-mXwS0fdNoBzhfQms"/>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="material-icons text-primary text-4xl drop-shadow-lg mb-2 transform -translate-y-2 group-hover:translate-y-0 transition-transform">location_on</span>
+<span class="text-white font-medium bg-black/50 px-3 py-1 rounded-full backdrop-blur-sm text-sm">Click to pin exact location</span>
+</div>
+</div>
+</section>
+<!-- Section: Features -->
+<section class="bg-white dark:bg-surface-dark rounded-xl p-8 shadow-sm border border-gray-200 dark:border-gray-800 scroll-mt-24" id="features">
+<div class="flex items-center gap-3 mb-6">
+<span class="bg-primary/20 text-primary p-2 rounded-lg material-icons">hotel_class</span>
+<h2 class="text-xl font-bold text-gray-900 dark:text-white">Features &amp; Amenities</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- Beds Stepper -->
+<div class="bg-gray-50 dark:bg-background-dark/50 rounded-lg p-4 border border-gray-200 dark:border-gray-700 flex flex-col items-center">
+<label class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3">Bedrooms</label>
+<div class="flex items-center gap-4">
+<button class="w-8 h-8 rounded-full bg-white dark:bg-surface-dark border border-gray-300 dark:border-gray-600 flex items-center justify-center hover:border-primary hover:text-primary transition-colors">
+<span class="material-icons text-sm">remove</span>
+</button>
+<span class="text-xl font-bold text-gray-900 dark:text-white w-4 text-center">4</span>
+<button class="w-8 h-8 rounded-full bg-white dark:bg-surface-dark border border-gray-300 dark:border-gray-600 flex items-center justify-center hover:border-primary hover:text-primary transition-colors">
+<span class="material-icons text-sm">add</span>
+</button>
+</div>
+</div>
+<!-- Baths Stepper -->
+<div class="bg-gray-50 dark:bg-background-dark/50 rounded-lg p-4 border border-gray-200 dark:border-gray-700 flex flex-col items-center">
+<label class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3">Bathrooms</label>
+<div class="flex items-center gap-4">
+<button class="w-8 h-8 rounded-full bg-white dark:bg-surface-dark border border-gray-300 dark:border-gray-600 flex items-center justify-center hover:border-primary hover:text-primary transition-colors">
+<span class="material-icons text-sm">remove</span>
+</button>
+<span class="text-xl font-bold text-gray-900 dark:text-white w-4 text-center">3</span>
+<button class="w-8 h-8 rounded-full bg-white dark:bg-surface-dark border border-gray-300 dark:border-gray-600 flex items-center justify-center hover:border-primary hover:text-primary transition-colors">
+<span class="material-icons text-sm">add</span>
+</button>
+</div>
+</div>
+<!-- Area Input -->
+<div class="bg-gray-50 dark:bg-background-dark/50 rounded-lg p-4 border border-gray-200 dark:border-gray-700 flex flex-col justify-center">
+<label class="text-sm font-medium text-gray-500 dark:text-gray-400 mb-2">Area (sq ft)</label>
+<input class="bg-transparent text-center text-xl font-bold text-gray-900 dark:text-white border-none focus:ring-0 p-0 placeholder-gray-600 w-full" placeholder="2400" type="number"/>
+</div>
+</div>
+<!-- Amenities Checkboxes -->
+<div class="space-y-3">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Amenities</label>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+<label class="flex items-center gap-2 p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary/50 cursor-pointer transition-colors group bg-gray-50 dark:bg-background-dark/30">
+<input class="w-4 h-4 rounded text-primary border-gray-300 dark:border-gray-600 focus:ring-primary focus:ring-offset-background-dark" type="checkbox"/>
+<span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-primary transition-colors">Swimming Pool</span>
+</label>
+<label class="flex items-center gap-2 p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary/50 cursor-pointer transition-colors group bg-gray-50 dark:bg-background-dark/30">
+<input checked="" class="w-4 h-4 rounded text-primary border-gray-300 dark:border-gray-600 focus:ring-primary focus:ring-offset-background-dark" type="checkbox"/>
+<span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-primary transition-colors">Garage</span>
+</label>
+<label class="flex items-center gap-2 p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary/50 cursor-pointer transition-colors group bg-gray-50 dark:bg-background-dark/30">
+<input class="w-4 h-4 rounded text-primary border-gray-300 dark:border-gray-600 focus:ring-primary focus:ring-offset-background-dark" type="checkbox"/>
+<span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-primary transition-colors">Home Theater</span>
+</label>
+<label class="flex items-center gap-2 p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary/50 cursor-pointer transition-colors group bg-gray-50 dark:bg-background-dark/30">
+<input class="w-4 h-4 rounded text-primary border-gray-300 dark:border-gray-600 focus:ring-primary focus:ring-offset-background-dark" type="checkbox"/>
+<span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-primary transition-colors">Wine Cellar</span>
+</label>
+<label class="flex items-center gap-2 p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary/50 cursor-pointer transition-colors group bg-gray-50 dark:bg-background-dark/30">
+<input class="w-4 h-4 rounded text-primary border-gray-300 dark:border-gray-600 focus:ring-primary focus:ring-offset-background-dark" type="checkbox"/>
+<span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-primary transition-colors">Garden</span>
+</label>
+<label class="flex items-center gap-2 p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary/50 cursor-pointer transition-colors group bg-gray-50 dark:bg-background-dark/30">
+<input class="w-4 h-4 rounded text-primary border-gray-300 dark:border-gray-600 focus:ring-primary focus:ring-offset-background-dark" type="checkbox"/>
+<span class="text-sm text-gray-700 dark:text-gray-300 group-hover:text-primary transition-colors">Security System</span>
+</label>
+</div>
+</div>
+</section>
+<!-- Section: Media -->
+<section class="bg-white dark:bg-surface-dark rounded-xl p-8 shadow-sm border border-gray-200 dark:border-gray-800 scroll-mt-24" id="media">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<span class="bg-primary/20 text-primary p-2 rounded-lg material-icons">perm_media</span>
+<h2 class="text-xl font-bold text-gray-900 dark:text-white">Media Gallery</h2>
+</div>
+<span class="text-xs text-gray-400 border border-gray-700 px-2 py-1 rounded">Supported: JPG, PNG, WEBP</span>
+</div>
+<!-- Dropzone -->
+<div class="border-2 border-dashed border-gray-300 dark:border-gray-600 hover:border-primary dark:hover:border-primary rounded-xl p-10 flex flex-col items-center justify-center transition-all bg-gray-50 dark:bg-background-dark/30 group cursor-pointer mb-6">
+<div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-icons text-primary text-3xl">cloud_upload</span>
+</div>
+<h3 class="text-lg font-medium text-gray-900 dark:text-white mb-1">Click to upload or drag and drop</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400 text-center max-w-sm">High resolution images are recommended (min 1920x1080) for the best visual experience.</p>
+</div>
+<!-- Preview Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Image 1 -->
+<div class="aspect-square rounded-lg overflow-hidden relative group border border-gray-700">
+<img alt="Modern house interior" class="w-full h-full object-cover" data-alt="Modern living room with large windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDm7pDM02n1jewQhpBihrST0T7DMzaBAyx_HmBMuDe4CBZfUM2V7Dvzaid3eXM-Rm6TVn5O5A4MMDHAKCctoljyPsKGVh-AUBKwNOKOFs2u7ur5LKTYxk73DXzOLwAs57NIt3w2mTOirbXlZBB95m1U1mPC6C_donfP6imdePyX0lgbpaim32PNZOgLkmUDeox313mBvldLtmVLRtFb7lqAGQlqrBWgsyKLNA4IH9nDUcqfm9O-Xr1SYI5WGAKRNL1A1hCVIQhChk"/>
+<div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<button class="p-1.5 bg-white/10 hover:bg-primary hover:text-black rounded text-white transition-colors">
+<span class="material-icons text-sm">visibility</span>
+</button>
+<button class="p-1.5 bg-white/10 hover:bg-red-500 rounded text-white transition-colors">
+<span class="material-icons text-sm">delete</span>
+</button>
+</div>
+<div class="absolute top-2 left-2 bg-primary text-background-dark text-[10px] font-bold px-2 py-0.5 rounded">COVER</div>
+</div>
+<!-- Image 2 -->
+<div class="aspect-square rounded-lg overflow-hidden relative group border border-gray-700">
+<img alt="Luxurious Patio" class="w-full h-full object-cover" data-alt="Outdoor patio with pool" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8bDD89lXT1AQKkX1nWzK9SvdbJYt0DCplVT-neSFRXcPrpCPx5OqnRrRaV1GqVW9gfEkL8ErwmEzOIHjtOZMEeHtIiRrVOZb9RIuItEfBGUpqzCSKw4JhzjM2ZxVbk366BavEtLATvme45ZDdwGLS3TrxLdmI-i-2HaGAkt4nwSRleRgeK3vkGSu5-5LuBLI0VaJ5EdWC9qA5shtPExgfjpTb5K2oSPuL793AfrrWCRutGEAwL07Y2Qg6f-sO8EMlnZu6GYpC3tI"/>
+<div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<button class="p-1.5 bg-white/10 hover:bg-primary hover:text-black rounded text-white transition-colors">
+<span class="material-icons text-sm">visibility</span>
+</button>
+<button class="p-1.5 bg-white/10 hover:bg-red-500 rounded text-white transition-colors">
+<span class="material-icons text-sm">delete</span>
+</button>
+</div>
+</div>
+<!-- Uploading Placeholder -->
+<div class="aspect-square rounded-lg bg-gray-100 dark:bg-background-dark/50 border border-gray-200 dark:border-gray-700 flex flex-col items-center justify-center relative">
+<div class="w-8 h-8 rounded-full border-2 border-primary border-t-transparent animate-spin mb-2"></div>
+<span class="text-xs text-gray-500">Uploading...</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Quick Nav (Sticky) -->
+<div class="hidden xl:block w-64 pt-8">
+<div class="sticky top-24">
+<h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4 px-2">Quick Navigation</h3>
+<div class="space-y-1 border-l-2 border-gray-200 dark:border-gray-800">
+<a class="block px-4 py-2 text-sm font-medium border-l-2 -ml-[2px] border-primary text-primary transition-colors" href="#basic-info">
+                                Basic Information
+                            </a>
+<a class="block px-4 py-2 text-sm font-medium border-l-2 -ml-[2px] border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors" href="#location">
+                                Location
+                            </a>
+<a class="block px-4 py-2 text-sm font-medium border-l-2 -ml-[2px] border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors" href="#features">
+                                Features
+                            </a>
+<a class="block px-4 py-2 text-sm font-medium border-l-2 -ml-[2px] border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors" href="#media">
+                                Media Gallery
+                            </a>
+</div>
+<!-- Helper Card -->
+<div class="mt-8 bg-primary/10 rounded-xl p-4 border border-primary/20">
+<div class="flex items-start gap-3">
+<span class="material-icons text-primary text-xl">tips_and_updates</span>
+<div>
+<h4 class="text-sm font-bold text-primary mb-1">Pro Tip</h4>
+<p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                                        Listings with at least 5 high-quality images receive 40% more inquiries on average.
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

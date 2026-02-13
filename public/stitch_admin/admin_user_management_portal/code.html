@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin User Management Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Lato:wght@300;400;700&amp;family=Material+Icons+Outlined&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#C4A661", // Gold color from loader
+              "primary-dark": "#A68B4F",
+              "background-light": "#F9F9F9", // Light grey/white background
+              "background-dark": "#0F0F11", // Deep dark background from loader
+              "surface-light": "#FFFFFF",
+              "surface-dark": "#18181B",
+              "text-main-light": "#1A1A1A",
+              "text-main-dark": "#E5E5E5",
+              "text-muted-light": "#6B7280",
+              "text-muted-dark": "#9CA3AF",
+              "border-light": "#E5E7EB",
+              "border-dark": "#27272A",
+            },
+            fontFamily: {
+              display: ["Playfair Display", "serif"],
+              body: ["Lato", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              'lg': "0.5rem",
+              'xl': "0.75rem",
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-body antialiased min-h-screen text-text-main-light dark:text-text-main-dark flex transition-colors duration-300">
+<aside class="w-20 lg:w-64 flex-shrink-0 bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark flex flex-col transition-all duration-300">
+<div class="h-20 flex items-center justify-center lg:justify-start lg:px-8 border-b border-border-light dark:border-border-dark">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full border border-primary flex items-center justify-center text-primary font-display font-bold text-xl">U</span>
+<span class="hidden lg:block font-display font-bold text-xl tracking-wider uppercase text-text-main-light dark:text-white">UrbanPlot</span>
+</div>
+</div>
+<nav class="flex-1 py-8 px-2 lg:px-4 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-4 px-2 lg:px-4 py-3 text-text-muted-light dark:text-text-muted-dark hover:bg-background-light dark:hover:bg-background-dark hover:text-primary rounded-lg transition-colors group" href="#">
+<span class="material-icons-outlined group-hover:text-primary transition-colors">dashboard</span>
+<span class="hidden lg:block font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-2 lg:px-4 py-3 text-text-muted-light dark:text-text-muted-dark hover:bg-background-light dark:hover:bg-background-dark hover:text-primary rounded-lg transition-colors group" href="#">
+<span class="material-icons-outlined group-hover:text-primary transition-colors">real_estate_agent</span>
+<span class="hidden lg:block font-medium">Properties</span>
+</a>
+<a class="flex items-center gap-4 px-2 lg:px-4 py-3 bg-primary/10 text-primary rounded-lg transition-colors group" href="#">
+<span class="material-icons-outlined">people</span>
+<span class="hidden lg:block font-medium">User Management</span>
+</a>
+<a class="flex items-center gap-4 px-2 lg:px-4 py-3 text-text-muted-light dark:text-text-muted-dark hover:bg-background-light dark:hover:bg-background-dark hover:text-primary rounded-lg transition-colors group" href="#">
+<span class="material-icons-outlined group-hover:text-primary transition-colors">mail_outline</span>
+<span class="hidden lg:block font-medium">Inquiries</span>
+</a>
+<a class="flex items-center gap-4 px-2 lg:px-4 py-3 text-text-muted-light dark:text-text-muted-dark hover:bg-background-light dark:hover:bg-background-dark hover:text-primary rounded-lg transition-colors group" href="#">
+<span class="material-icons-outlined group-hover:text-primary transition-colors">settings</span>
+<span class="hidden lg:block font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-border-light dark:border-border-dark">
+<button class="flex items-center gap-4 px-2 lg:px-4 py-3 w-full text-text-muted-light dark:text-text-muted-dark hover:text-red-500 dark:hover:text-red-400 transition-colors">
+<span class="material-icons-outlined">logout</span>
+<span class="hidden lg:block font-medium">Log Out</span>
+</button>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+<header class="h-20 bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark flex items-center justify-between px-6 lg:px-10">
+<h1 class="font-display text-2xl font-medium text-text-main-light dark:text-white">Users</h1>
+<div class="flex items-center gap-6">
+<button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-text-muted-light dark:text-text-muted-dark transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-icons-outlined block dark:hidden">dark_mode</span>
+<span class="material-icons-outlined hidden dark:block">light_mode</span>
+</button>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-medium text-text-main-light dark:text-white">Admin User</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark">Super Admin</p>
+</div>
+<div class="h-10 w-10 rounded-full bg-primary text-white flex items-center justify-center font-bold font-display shadow-md">
+                        A
+                    </div>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-6 lg:p-10">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-lg border border-border-light dark:border-border-dark shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold tracking-widest text-text-muted-light dark:text-text-muted-dark uppercase mb-1">Total Users</p>
+<h3 class="text-3xl font-display font-medium text-text-main-light dark:text-white">1,248</h3>
+</div>
+<span class="material-icons-outlined text-primary bg-primary/10 p-2 rounded-full">group</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-lg border border-border-light dark:border-border-dark shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold tracking-widest text-text-muted-light dark:text-text-muted-dark uppercase mb-1">Active This Week</p>
+<h3 class="text-3xl font-display font-medium text-text-main-light dark:text-white">843</h3>
+</div>
+<span class="material-icons-outlined text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/30 p-2 rounded-full">trending_up</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-lg border border-border-light dark:border-border-dark shadow-sm">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-xs font-bold tracking-widest text-text-muted-light dark:text-text-muted-dark uppercase mb-1">Pending Requests</p>
+<h3 class="text-3xl font-display font-medium text-text-main-light dark:text-white">12</h3>
+</div>
+<span class="material-icons-outlined text-yellow-600 dark:text-yellow-400 bg-yellow-100 dark:bg-yellow-900/30 p-2 rounded-full">pending_actions</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-lg border border-border-light dark:border-border-dark shadow-sm overflow-hidden">
+<div class="p-5 border-b border-border-light dark:border-border-dark flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="relative w-full sm:w-72">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted-light dark:text-text-muted-dark material-icons-outlined text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary text-text-main-light dark:text-white placeholder-text-muted-light dark:placeholder-text-muted-dark transition-all" placeholder="Search users..." type="text"/>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-border-light dark:border-border-dark rounded-md text-sm font-medium hover:bg-background-light dark:hover:bg-background-dark transition-colors">
+<span class="material-icons-outlined text-lg">filter_list</span>
+                            Filter
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-md text-sm font-medium hover:bg-primary-dark transition-colors shadow-sm">
+<span class="material-icons-outlined text-lg">add</span>
+                            Add User
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background-light dark:bg-[#121214] border-b border-border-light dark:border-border-dark">
+<th class="py-4 px-6 text-xs font-bold tracking-widest text-text-muted-light dark:text-text-muted-dark uppercase">User Info</th>
+<th class="py-4 px-6 text-xs font-bold tracking-widest text-text-muted-light dark:text-text-muted-dark uppercase">Role</th>
+<th class="py-4 px-6 text-xs font-bold tracking-widest text-text-muted-light dark:text-text-muted-dark uppercase">Date Joined</th>
+<th class="py-4 px-6 text-xs font-bold tracking-widest text-text-muted-light dark:text-text-muted-dark uppercase">Status</th>
+<th class="py-4 px-6 text-xs font-bold tracking-widest text-text-muted-light dark:text-text-muted-dark uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark">
+<tr class="group hover:bg-background-light dark:hover:bg-[#121214] transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
+<img alt="Eleanor Pena" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZNBoKFSgbnDvT0feL4BoqWRNHmVmFXUtY76ocpQ7QPMMjX5Xx9UB0w6H6tI7YjrgnjmweaeJzmKDoDsCSqyANd_VO8QWKab6vDPe4vW1NhRvZGJmK69b5ae2T7AM-olCh_S-RH49WxCScXYNmygFWHXGoXau_KRZu4WNxnJoVXPBoP2eATjf2j0jVdVbm9IZxnGj_wvOq7xmieXlzAuWWd5n2Ha9O_2r67McDkXNlrS74e6HBzr4fwf1QOL0TIWB3WtI41YV1pFM"/>
+</div>
+<div>
+<p class="font-display font-medium text-text-main-light dark:text-white">Eleanor Pena</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark font-body">eleanor.pena@example.com</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-text-main-light dark:text-gray-300">Property Agent</td>
+<td class="py-4 px-6 text-sm text-text-main-light dark:text-gray-300">Oct 24, 2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300 border border-green-200 dark:border-green-800">
+                                        Active
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-primary transition-colors p-1">
+<span class="material-icons-outlined text-lg">edit</span>
+</button>
+<button class="text-text-muted-light dark:text-text-muted-dark hover:text-red-500 dark:hover:text-red-400 transition-colors p-1 ml-2">
+<span class="material-icons-outlined text-lg">delete</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-background-light dark:hover:bg-[#121214] transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
+<img alt="Jane Cooper" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp9x9YPAoZgAooRb2HS31OsPjf24guPuPDjbtB5yy0G4WdH-TKZQgxrEAzS9_kk6bM1j0XtkFIURycV7QouP0vyjTDEaoiusLNn2UUoeOlUW4mJCGow_lx6TmLV3LeuMIXY5UHpRjOTYp2_UC1kTfNaV7M9LvgKehxZWJgQSrmzT4T_iJwANWpWIzPPXvdJthO7LSNySk7KbyejIEqN4KOjyzcXBmU_bV5kai-LSItQiIVParvinhbgmjXpcHKbYZ2ttHfm2I3x2Y"/>
+</div>
+<div>
+<p class="font-display font-medium text-text-main-light dark:text-white">Jane Cooper</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark font-body">jane.cooper@example.com</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-text-main-light dark:text-gray-300">Administrator</td>
+<td class="py-4 px-6 text-sm text-text-main-light dark:text-gray-300">Sep 12, 2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300 border border-green-200 dark:border-green-800">
+                                        Active
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-primary transition-colors p-1">
+<span class="material-icons-outlined text-lg">edit</span>
+</button>
+<button class="text-text-muted-light dark:text-text-muted-dark hover:text-red-500 dark:hover:text-red-400 transition-colors p-1 ml-2">
+<span class="material-icons-outlined text-lg">delete</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-background-light dark:hover:bg-[#121214] transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold font-display">
+<span>RF</span>
+</div>
+<div>
+<p class="font-display font-medium text-text-main-light dark:text-white">Robert Fox</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark font-body">robert.fox@example.com</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-text-main-light dark:text-gray-300">Client</td>
+<td class="py-4 px-6 text-sm text-text-main-light dark:text-gray-300">Oct 05, 2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
+                                        Inactive
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-primary transition-colors p-1">
+<span class="material-icons-outlined text-lg">edit</span>
+</button>
+<button class="text-text-muted-light dark:text-text-muted-dark hover:text-red-500 dark:hover:text-red-400 transition-colors p-1 ml-2">
+<span class="material-icons-outlined text-lg">delete</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-background-light dark:hover:bg-[#121214] transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
+<img alt="Cameron Williamson" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzL-4YEP5LsPGP7i3XJasFpM00sHPJ-CEp5sx7Xom1lTVFG3y_yVzdB-TlIBgopwKH_P2MXEMS0YD9fE7n3E2nZbpL-vbwi9qzflWWORE-I2MViERbYsDDAeUFNCp_wXErYolAXN-CbIcrrjz7v9i6I4zAkTuBMTZibXDKAWeI3m2-RrlWUsW_B8G2XR937o08P3S7qUbvy4_sy3PUBNyCe72qSGQt7aJ_2jKC2EA46XsEw12KyMLdmNBECU3B-K9m4kJAbmttVaI"/>
+</div>
+<div>
+<p class="font-display font-medium text-text-main-light dark:text-white">Cameron Williamson</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark font-body">cameron.w@example.com</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-text-main-light dark:text-gray-300">Property Agent</td>
+<td class="py-4 px-6 text-sm text-text-main-light dark:text-gray-300">Sep 28, 2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300 border border-yellow-200 dark:border-yellow-800">
+                                        Pending
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-primary transition-colors p-1">
+<span class="material-icons-outlined text-lg">edit</span>
+</button>
+<button class="text-text-muted-light dark:text-text-muted-dark hover:text-red-500 dark:hover:text-red-400 transition-colors p-1 ml-2">
+<span class="material-icons-outlined text-lg">delete</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-background-light dark:hover:bg-[#121214] transition-colors">
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
+<img alt="Jenny Wilson" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9EaQEP7EdkDNLZGBc1FL1apEeKmyM8DhqZkjcJjD4O33uMymN7AQHogOPdK4jJRAL59g-roh1aHIu7sccg8Xl-3RMNZjjv-0FmAlY24NBYQi2qmp-yI9GTB_6YysgGdM9zBT_aTxBtgdvvWNu5D8haLdupoKu3V4JDPMNbw0ying19wy_7aUI7WQnPgOsPMamSmikvDRv1E5P25JhtqAO4DJ12dhRljcmUEpO5PPeEP0BHlYxBRJ6D_8W8QQqvMYt361B04CPP48"/>
+</div>
+<div>
+<p class="font-display font-medium text-text-main-light dark:text-white">Jenny Wilson</p>
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark font-body">jenny.wilson@example.com</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-text-main-light dark:text-gray-300">Client</td>
+<td class="py-4 px-6 text-sm text-text-main-light dark:text-gray-300">Oct 10, 2023</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300 border border-green-200 dark:border-green-800">
+                                        Active
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-text-muted-light dark:text-text-muted-dark hover:text-primary dark:hover:text-primary transition-colors p-1">
+<span class="material-icons-outlined text-lg">edit</span>
+</button>
+<button class="text-text-muted-light dark:text-text-muted-dark hover:text-red-500 dark:hover:text-red-400 transition-colors p-1 ml-2">
+<span class="material-icons-outlined text-lg">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-border-light dark:border-border-dark flex items-center justify-between">
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark">Showing <span class="font-medium text-text-main-light dark:text-white">1</span> to <span class="font-medium text-text-main-light dark:text-white">5</span> of <span class="font-medium text-text-main-light dark:text-white">97</span> results</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-border-light dark:border-border-dark rounded text-xs font-medium text-text-muted-light dark:text-text-muted-dark disabled:opacity-50 hover:bg-background-light dark:hover:bg-background-dark transition-colors">Previous</button>
+<button class="px-3 py-1 border border-border-light dark:border-border-dark rounded text-xs font-medium text-text-muted-light dark:text-text-muted-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors">Next</button>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<p class="text-xs text-text-muted-light dark:text-text-muted-dark uppercase tracking-widest opacity-60">
+                     UrbanPlot Admin © 2024
+                 </p>
+</div>
+</div>
+</main>
+
+</body></html>
